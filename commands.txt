@@ -1,0 +1,24 @@
+From project root run:
+
+1. Install / update dependencies
+        pip install -r requirements.txt
+
+2. Generate requirements.json from Excel dataset
+        python3 scripts/excel_to_json.py 
+   Output file:
+   data/requirements/requirements.json
+
+3. Test prompt generation
+        python3 -m scripts.test_prompt
+
+4. Run one official model experiment
+   General form:
+        python3 -m scripts.run_experiment --model MODEL_KEY --run RUN_NUMBER
+   Example:
+        python3 -m scripts.run_experiment --model gpt56_sol --run 1
+
+5. Run another configured model
+   Replace MODEL_KEY with the key defined in config/models.json
+
+6. Run all models that have "enabled": true in config/models.json
+        python3 -m scripts.run_experiment --all --run 1

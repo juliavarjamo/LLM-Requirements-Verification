@@ -11,7 +11,7 @@ SHEET_NAME = "Requirements"
 
 def create_document_name(source_document):
     """
-    Converts Source Document name into a PDF filename. 
+    Converts Source Document name into a PDF filename
     """
     name = str(source_document).strip()
     name = "".join(name.split())
@@ -20,12 +20,10 @@ def create_document_name(source_document):
 
 def main():
     df = pd.read_excel(INPUT_FILE, sheet_name=SHEET_NAME)
-
     requirements = []
 
     for _, row in df.iterrows():
         source_document = str(row["Source Document ID"]).strip()
-
         requirements.append(
             {
                 "requirement_id": row["Requirement ID"],
@@ -35,25 +33,14 @@ def main():
             }
         )
 
-    data = {
-        "requirements": requirements
-    }
-
+    data = {"requirements": requirements}
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(
-            data,
-            f,
-            indent=2,
-            ensure_ascii=False
-        )
+        json.dump(data, f, indent=2, ensure_ascii=False)
 
-    print(
-        f"Created {OUTPUT_FILE} "
-        f"with {len(requirements)} requirements."
-    )
-
+    print(f"Created {OUTPUT_FILE} with {len(requirements)} requirements.")
+    
 
 if __name__ == "__main__":
     main()

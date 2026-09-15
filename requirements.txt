@@ -1,0 +1,12 @@
+pandas
+openpyxl
+pyyaml
+python-dotenv
+
+openai
+anthropic
+google-genai
+mistralai
+
+scikit-learn
+matplotlib

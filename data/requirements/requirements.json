@@ -14,951 +14,711 @@
     },
     {
       "requirement_id": "SSP52050-COMM-003",
-      "requirement": "Internal wireless payloads shall communicate with the Node 1 or Node 2 WAP using either a Wireless Access Point in client mode or a Network Interface Card.",
-      "source_document": "SSP 52050 Revision M",
-      "document_file": "SSP52050RevisionM.pdf"
-    },
-    {
-      "requirement_id": "SSP52050-COMM-004",
       "requirement": "Payloads using KuIP services shall always provide both SSHv2 keys and X.509 certificates to the HOSC Key Management System. ",
       "source_document": "SSP 52050 Revision M",
       "document_file": "SSP52050RevisionM.pdf"
     },
     {
-      "requirement_id": "SSP52050-COMM-005",
+      "requirement_id": "SSP52050-COMM-004",
       "requirement": "HRDL stations using the USOS Ku-Band high-rate telemetry downlink shall support both CCSDS Packet Protocol and Bitstream Protocol simultaneously.",
       "source_document": "SSP 52050 Revision M",
       "document_file": "SSP52050RevisionM.pdf"
     },
     {
-      "requirement_id": "SSP52050-COMM-006",
+      "requirement_id": "SSP52050-COMM-005",
       "requirement": "The CCSDS Version 8 Internet Protocol Encapsulation Packet format shall be available over LRDL, MRDL and HRDL.",
       "source_document": "SSP 52050 Revision M",
       "document_file": "SSP52050RevisionM.pdf"
     },
     {
-      "requirement_id": "SSP52050-COMM-007",
+      "requirement_id": "SSP52050-COMM-006",
       "requirement": "Payloads utilizing KuIP Services shall use port numbers less than or equal to 1023.",
       "source_document": "SSP 52050 Revision M",
       "document_file": "SSP52050RevisionM.pdf"
     },
     {
-      "requirement_id": "SSP52050-COMM-008",
+      "requirement_id": "SSP52050-COMM-007",
       "requirement": "HRDL stations shall provide capability to transmit and/or receive data at a maximum rate of 300 Mbps using the 4B/5B encoded scheme.",
       "source_document": "SSP 52050 Revision M",
       "document_file": "SSP52050RevisionM.pdf"
     },
     {
-      "requirement_id": "SSP52050-COMM-009",
+      "requirement_id": "SSP52050-COMM-008",
       "requirement": "MRDL communications shall support IPv6 addressing for all payload network traffic.",
       "source_document": "SSP 52050 Revision M",
       "document_file": "SSP52050RevisionM.pdf"
     },
     {
-      "requirement_id": "SSP52050-COMM-010",
-      "requirement": "External wireless payload NICs shall use WPA3-Personal encryption when connecting to the ISS_EXT_Payload_5GHZ SSID.",
-      "source_document": "SSP 52050 Revision M",
-      "document_file": "SSP52050RevisionM.pdf"
-    },
-    {
-      "requirement_id": "LVCICD-COMM-011",
+      "requirement_id": "LVCICD-COMM-009",
       "requirement": "Every MPI protocol message exchanged between LVC system components shall include a 12-byte message header containing MsgTypeId, MsgSize and SrcId.",
       "source_document": "LVC ICD-03 Revision B",
       "document_file": "LVCICD-03RevisionB.pdf"
     },
     {
-      "requirement_id": "LVCICD-DATA-012",
+      "requirement_id": "LVCICD-DATA-010",
       "requirement": "The LVC system shall provide constructive traffic from the HLA environment at 1 Hz and VSCS ownship Flight State data to the LVC Gateway at 10 Hz.",
       "source_document": "LVC ICD-03 Revision B",
       "document_file": "LVCICD-03RevisionB.pdf"
     },
     {
-      "requirement_id": "LVCICD-COMM-013",
-      "requirement": "The client handshake message shall include a clientName field identifying the connecting client and a dataProviderName field identifying the associated data provider where applicable.",
-      "source_document": "LVC ICD-03 Revision B",
-      "document_file": "LVCICD-03RevisionB.pdf"
-    },
-    {
-      "requirement_id": "LVCICD-C2-014",
+      "requirement_id": "LVCICD-C2-011",
       "requirement": "In Basic mode, CSD shall subscribe to SAA Flight State, ownship Flight State, ownship Trajectory Intent, SAA Threat Results, SAA Release and SAA Resolution Maneuvers.",
       "source_document": "LVC ICD-03 Revision B",
       "document_file": "LVCICD-03RevisionB.pdf"
     },
     {
-      "requirement_id": "LVCICD-DATA-015",
+      "requirement_id": "LVCICD-DATA-012",
       "requirement": "The Stratway+ bands message shall support up to 10 intervals and up to 20 intruders. ",
       "source_document": "LVC ICD-03 Revision B",
       "document_file": "LVCICD-03RevisionB.pdf"
     },
     {
-      "requirement_id": "LVCICD-COMM-016",
+      "requirement_id": "LVCICD-COMM-013",
       "requirement": "Little-endian clients shall publish MPI messages using native host byte order without converting them to network byte order.",
       "source_document": "LVC ICD-03 Revision B",
       "document_file": "LVCICD-03RevisionB.pdf"
     },
     {
-      "requirement_id": "LVCICD-COMM-017",
+      "requirement_id": "LVCICD-COMM-014",
       "requirement": "The LVC Gateway heartbeat MsgHeader shall contain MsgType value 7030 and MsgSize value 16 bytes.",
       "source_document": "LVC ICD-03 Revision B",
       "document_file": "LVCICD-03RevisionB.pdf"
     },
     {
-      "requirement_id": "LVCICD-C2-018",
-      "requirement": "The MsgTrialAccepted message shall be used as an active operational interface during the current test configuration.",
-      "source_document": "LVC ICD-03 Revision B",
-      "document_file": "LVCICD-03RevisionB.pdf"
-    },
-    {
-      "requirement_id": "LVCICD-COMM-019",
-      "requirement": "All MPI messages exchanged with the LVC Gateway shall be encrypted using TLS 1.2.",
-      "source_document": "LVC ICD-03 Revision B",
-      "document_file": "LVCICD-03RevisionB.pdf"
-    },
-    {
-      "requirement_id": "LVCICD-DATA-020",
+      "requirement_id": "LVCICD-DATA-015",
       "requirement": "Duplicate ADS-B and TIS-B targets shall be filtered using a 0.5 NM distance threshold and a 5-second time threshold.",
       "source_document": "LVC ICD-03 Revision B",
       "document_file": "LVCICD-03RevisionB.pdf"
     },
     {
-      "requirement_id": "DPVICD-DATA-021",
-      "requirement": "Data Presentation tools shall be capable of receiving and processing telemetry in the MPC format.",
-      "source_document": "KSC-DPV-0102 Revision A",
-      "document_file": "KSC-DPV-0102RevisionA.pdf"
-    },
-    {
-      "requirement_id": "DPVICD-DATA-022",
+      "requirement_id": "DPVICD-DATA-016",
       "requirement": "MPC3 simulation information shall be divided into two files: a mission setup file and a data file.",
       "source_document": "KSC-DPV-0102 Revision A",
       "document_file": "KSC-DPV-0102RevisionA.pdf"
     },
     {
-      "requirement_id": "DPVICD-DATA-023",
+      "requirement_id": "DPVICD-DATA-017",
       "requirement": "The MPC3 data file shall contain exactly one initialization section and one or more time elements.",
       "source_document": "KSC-DPV-0102 Revision A",
       "document_file": "KSC-DPV-0102RevisionA.pdf"
     },
     {
-      "requirement_id": "DPVICD-SW-024",
+      "requirement_id": "DPVICD-SW-018",
       "requirement": "The MPC3 mission setup file shall contain object hierarchy, lighting, cameras and material properties for constructing the visualization.",
       "source_document": "KSC-DPV-0102 Revision A",
       "document_file": "KSC-DPV-0102RevisionA.pdf"
     },
     {
-      "requirement_id": "DPVICD-SW-025",
-      "requirement": "EVE shall support OBJ,, IVE, STL, FLT, DAE and 3DS model formats and shall support MTL texture files.",
+      "requirement_id": "DPVICD-SW-019",
+      "requirement": "EVE shall support OBJ, IVE, STL, FLT, DAE and 3DS model formats and shall support MTL texture files.",
       "source_document": "KSC-DPV-0102 Revision A",
       "document_file": "KSC-DPV-0102RevisionA.pdf"
     },
     {
-      "requirement_id": "DPVICD-DATA-026",
-      "requirement": "DON shall be allowed to perform calculations and generate new information during final simulation presentation.",
-      "source_document": "KSC-DPV-0102 Revision A",
-      "document_file": "KSC-DPV-0102RevisionA.pdf"
-    },
-    {
-      "requirement_id": "DPVICD-DATA-027",
+      "requirement_id": "DPVICD-DATA-020",
       "requirement": "The MPC3 mission file shall use version value \"2.0\".",
       "source_document": "KSC-DPV-0102 Revision A",
       "document_file": "KSC-DPV-0102RevisionA.pdf"
     },
     {
-      "requirement_id": "DPVICD-DATA-028",
+      "requirement_id": "DPVICD-DATA-021",
       "requirement": "An MPC3 mission file shall support multiple scene sections within a single mission file.",
       "source_document": "KSC-DPV-0102 Revision A",
       "document_file": "KSC-DPV-0102RevisionA.pdf"
     },
     {
-      "requirement_id": "DPVICD-SW-029",
+      "requirement_id": "DPVICD-SW-022",
       "requirement": "MPC3 mission and data files shall be encrypted using AES-256 before being imported into DPV tools.",
       "source_document": "KSC-DPV-0102 Revision A",
       "document_file": "KSC-DPV-0102RevisionA.pdf"
     },
     {
-      "requirement_id": "DPVICD-COMM-030",
-      "requirement": "MPC3 network telemetry shall be streamed through and MQTT broker using a required topic naming convention.",
+      "requirement_id": "DPVICD-COMM-023",
+      "requirement": "MPC3 network telemetry shall be streamed through an MQTT broker using a required topic naming convention.",
       "source_document": "KSC-DPV-0102 Revision A",
       "document_file": "KSC-DPV-0102RevisionA.pdf"
     },
     {
-      "requirement_id": "TSAFEICD-COMM-031",
+      "requirement_id": "TSAFEICD-COMM-024",
       "requirement": "When TSAFE is operated through the socket interface, each input record shall be encoded as a line of standard ASCII text with data fields delimited by spaces.",
       "source_document": "TM-2013-216034",
       "document_file": "TM-2013-216034.pdf"
     },
     {
-      "requirement_id": "TSAFEICD-DATA-032",
-      "requirement": "Each TSAFE input data record associated with a flight shall begin with a three-letter type code followed by a record timestamp and a flight identifier.",
+      "requirement_id": "TSAFEICD-SAFE-025",
+      "requirement": "Vector Amendment, Altitude Amendment and Track Update records shall trigger a conflict check, while Flight Registration, Route Amendment, Flight Deletion, Wind Data and IFR Status Change records shall not. ",
       "source_document": "TM-2013-216034",
       "document_file": "TM-2013-216034.pdf"
     },
     {
-      "requirement_id": "TSAFEICD-SAFE-033",
-      "requirement": "Vector Amendment, Altitude Amendment and Track Update records shall trigger a conflict check, while Flight Registration, Route Amendment, Flight Detection, Wind Data and IFR Status Change records shall not. ",
-      "source_document": "TM-2013-216034",
-      "document_file": "TM-2013-216034.pdf"
-    },
-    {
-      "requirement_id": "TSAFEICD-SAFE-034",
+      "requirement_id": "TSAFEICD-SAFE-026",
       "requirement": "TSAFE conflict alert records shall include a timestamp, conflict pair identifier, predicted time to loss of separation, minimum separation ratio, predicted positions at minimum separation and a unique per-alert severity code.",
       "source_document": "TM-2013-216034",
       "document_file": "TM-2013-216034.pdf"
     },
     {
-      "requirement_id": "TSAFEICD-DATA-035",
+      "requirement_id": "TSAFEICD-DATA-027",
       "requirement": "TSAFE shall support flight deletion records for inactive flights and shall provide an explicit audit confirmation message when a deletion is processed.",
       "source_document": "TM-2013-216034",
       "document_file": "TM-2013-216034.pdf"
     },
     {
-      "requirement_id": "TSAFEICD-C2-036",
+      "requirement_id": "TSAFEICD-C2-028",
       "requirement": "TSAFE shall provide a graphical user interface for directly alerting air traffic controllers to conflicts.",
       "source_document": "TM-2013-216034",
       "document_file": "TM-2013-216034.pdf"
     },
     {
-      "requirement_id": "TSAFEICD-DATA-037",
-      "requirement": "Each TSAFE flight identifier shall contain whitespace separating the aircraft call sign from the originating airport.",
-      "source_document": "TM-2013-216034",
-      "document_file": "TM-2013-216034.pdf"
-    },
-    {
-      "requirement_id": "TSAFEICD-C2-038",
+      "requirement_id": "TSAFEICD-C2-029",
       "requirement": "TSAFE vector maneuver output records shall allow any bank angle value between 0 and 45 degrees.",
       "source_document": "TM-2013-216034",
       "document_file": "TM-2013-216034.pdf"
     },
     {
-      "requirement_id": "TSAFEICD-COMM-039",
+      "requirement_id": "TSAFEICD-COMM-030",
       "requirement": "TSAFE socket communication shall authenticate clients before accepting input records.",
       "source_document": "TM-2013-216034",
       "document_file": "TM-2013-216034.pdf"
     },
     {
-      "requirement_id": "TSAFEICD-SW-040",
+      "requirement_id": "TSAFEICD-SW-031",
       "requirement": "TSAFE shall persist all received input records and generated output records to an external audit log with timestamps.",
       "source_document": "TM-2013-216034",
       "document_file": "TM-2013-216034.pdf"
     },
     {
-      "requirement_id": "BRAHMSGUM-SAFE-041",
-      "requirement": "The work practice simulation shall include people interacting with flight-critical systems when assessing aviation safety.",
-      "source_document": "TP-2013-216508",
-      "document_file": "TP-2013-216508.pdf"
-    },
-    {
-      "requirement_id": "BRAHMSGUM-SAFE-042",
+      "requirement_id": "BRAHMSGUM-SAFE-032",
       "requirement": "Brahms-GÜM shall model people, tools, facilities or vehicles, and geography as part of a distributed air transportation work system.",
       "source_document": "TP-2013-216508",
       "document_file": "TP-2013-216508.pdf"
     },
     {
-      "requirement_id": "BRAHMSGUM-MO-043",
-      "requirement": "Brahms-GÜM shall support configurable scenarios in which anomalous events can be modeled either as functioning according to requirements or as anomalous conditions.",
-      "source_document": "TP-2013-216508",
-      "document_file": "TP-2013-216508.pdf"
-    },
-    {
-      "requirement_id": "BRAHMSGUM-SAFE-044",
+      "requirement_id": "BRAHMSGUM-SAFE-033",
       "requirement": "Brahms-GÜM shall enable what-if analysis of alternative work-system configurations and shall automatically certify TCAS for operational deployment.",
       "source_document": "TP-2013-216508",
       "document_file": "TP-2013-216508.pdf"
     },
     {
-      "requirement_id": "BRAHMSGUM-SW-045",
+      "requirement_id": "BRAHMSGUM-SW-034",
       "requirement": "Brahms-GÜM model development shall document the source of every workframe, modeling assumptions, simplifications, and the history of model modifications with justifications.",
       "source_document": "TP-2013-216508",
       "document_file": "TP-2013-216508.pdf"
     },
     {
-      "requirement_id": "BRAHMSGUM-SAFE-046",
-      "requirement": "Brahms-GÜM shall be a specific simulation of only the actual Überlingen accident sequence.",
-      "source_document": "TP-2013-216508",
-      "document_file": "TP-2013-216508.pdf"
-    },
-    {
-      "requirement_id": "BRAHMSGUM-SAFE-047",
+      "requirement_id": "BRAHMSGUM-SAFE-035",
       "requirement": "The ten Überlingen simulation runs shall all result in collision outcomes.",
       "source_document": "TP-2013-216508",
       "document_file": "TP-2013-216508.pdf"
     },
     {
-      "requirement_id": "BRAHMSGUM-C2-048",
+      "requirement_id": "BRAHMSGUM-C2-036",
       "requirement": "TCAS resolution advisories shall be treated as indisputable commands that do not require pilot or ATCO judgment.",
       "source_document": "TP-2013-216508",
       "document_file": "TP-2013-216508.pdf"
     },
     {
-      "requirement_id": "BRAHMSGUM-SW-049",
+      "requirement_id": "BRAHMSGUM-SW-037",
       "requirement": "Brahms-GÜM shall use machine learning algorithms to predict pilot intent from real-time sensor data.",
       "source_document": "TP-2013-216508",
       "document_file": "TP-2013-216508.pdf"
     },
     {
-      "requirement_id": "BRAHMSGUM-SW-050",
+      "requirement_id": "BRAHMSGUM-SW-038",
       "requirement": "Brahms-GÜM simulation logs shall be exported using a JSON schema with cryptographic digital signatures.",
       "source_document": "TP-2013-216508",
       "document_file": "TP-2013-216508.pdf"
     },
     {
-      "requirement_id": "LBNP-FM-051",
+      "requirement_id": "LBNP-FM-039",
       "requirement": "The autonomous lunar base power system shall assess integrated plant status, evaluate the risk of possible actions, and select actions that optimize system performance while minimizing mission risk.",
       "source_document": "TM-2005-213839",
       "document_file": "TM-2005-213839.pdf"
     },
     {
-      "requirement_id": "LBNP-C2-052",
+      "requirement_id": "LBNP-C2-040",
       "requirement": "The autonomous control architecture shall integrate controls, diagnostics, and decision-making capability while preserving human supervisor control and override capability.",
       "source_document": "TM-2005-213839",
       "document_file": "TM-2005-213839.pdf"
     },
     {
-      "requirement_id": "LBNP-FM-053",
+      "requirement_id": "LBNP-FM-041",
       "requirement": "The health management system shall perform data validation, fault detection, fault isolation, and information fusion to support recommended control actions, maintenance plans, and refinement of system operations.",
       "source_document": "TM-2005-213839",
       "document_file": "TM-2005-213839.pdf"
     },
     {
-      "requirement_id": "LBNP-SW-054",
+      "requirement_id": "LBNP-SW-042",
       "requirement": "The autonomous control system shall allow on-base software upgrades and shall also support fully automatic remote software upgrades from Earth without human supervisor authorization.",
       "source_document": "TM-2005-213839",
       "document_file": "TM-2005-213839.pdf"
     },
     {
-      "requirement_id": "LBNP-FM-055",
+      "requirement_id": "LBNP-FM-043",
       "requirement": "The systematic sensor selection process shall consider targeted fault scenarios, candidate sensor information and maintainability cost data when selecting the final sensor suite.",
       "source_document": "TM-2005-213839",
       "document_file": "TM-2005-213839.pdf"
     },
     {
-      "requirement_id": "LBNP-FM-056",
-      "requirement": "The lunar base nuclear power system shall use an extensive instrumentation set comparable to earth-based nuclear systems.",
-      "source_document": "TM-2005-213839",
-      "document_file": "TM-2005-213839.pdf"
-    },
-    {
-      "requirement_id": "LBNP-FM-057",
-      "requirement": "PMAD health shall be treated as isolated from the rest of the lunar base power system and shall not affect communications or control electronics.",
-      "source_document": "TM-2005-213839",
-      "document_file": "TM-2005-213839.pdf"
-    },
-    {
-      "requirement_id": "LBNP-SAFE-058",
-      "requirement": "The autonomous control design shall treat component failures and hazards as equivalent categories during hazard analysis.",
-      "source_document": "TM-2005-213839",
-      "document_file": "TM-2005-213839.pdf"
-    },
-    {
-      "requirement_id": "LBNP-COMM-059",
+      "requirement_id": "LBNP-COMM-044",
       "requirement": "Communications between component supervisors and the Integrated Power System Supervisor shall be encrypted and mutually authenticated.",
       "source_document": "TM-2005-213839",
       "document_file": "TM-2005-213839.pdf"
     },
     {
-      "requirement_id": "LBNP-SW-60",
+      "requirement_id": "LBNP-SW-045",
       "requirement": "The autonomous control system shall store all commands, sensor observations, diagnostic decisions, and recovery actions in a tamper-evident audit log.",
       "source_document": "TM-2005-213839",
       "document_file": "TM-2005-213839.pdf"
     },
     {
-      "requirement_id": "UASSHM-FM-061",
+      "requirement_id": "UASSHM-FM-046",
       "requirement": "The rt-R2U2 Bayesian health model shall use the results of temporal specifications as evidence and produce posterior marginals for health nodes representing failure modes.",
       "source_document": "TM-2015-218817",
       "document_file": "TM-2015-218817.pdf"
     },
     {
-      "requirement_id": "UASSHM-SW-062",
+      "requirement_id": "UASSHM-SW-047",
       "requirement": "The rt-R2U2 monitoring task shall read gathered flight-software data values without writing to those monitored values.",
       "source_document": "TM-2015-218817",
       "document_file": "TM-2015-218817.pdf"
     },
     {
-      "requirement_id": "UASSHM-FM-063",
-      "requirement": "The runtime observer architecture shall use inconclusive synchronous observer results to support intermediate health estimation and possible fault mitigation before exact asynchronous results are available.",
-      "source_document": "TM-2015-218817",
-      "document_file": "TM-2015-218817.pdf"
-    },
-    {
-      "requirement_id": "UASSHM-SW-064",
+      "requirement_id": "UASSHM-SW-048",
       "requirement": "rt-R2U2 shall adapt to new temporal specifications without running CAD or compilation tools and shall autonomously update mission health models during flight without operator involvement.",
       "source_document": "TM-2015-218817",
       "document_file": "TM-2015-218817.pdf"
     },
     {
-      "requirement_id": "UASSHM-SAFE-065",
-      "requirement": "DragonEye validation shall include hardware integration, ground testing, and a documented rollback procedure for restoring the vehicle to its pre-monitoring software configuration.",
-      "source_document": "TM-2015-218817",
-      "document_file": "TM-2015-218817.pdf"
-    },
-    {
-      "requirement_id": "UASSHM-SW-066",
+      "requirement_id": "UASSHM-SW-049",
       "requirement": "The monitoring task shall modify monitored flight-control variables whenever unsafe values are detected.",
       "source_document": "TM-2015-218817",
       "document_file": "TM-2015-218817.pdf"
     },
     {
-      "requirement_id": "UASSHM-SW-067",
-      "requirement": "The runtime observer implementation shall rely on dynamic memory, linked lists, and recursion.",
-      "source_document": "TM-2015-218817",
-      "document_file": "TM-2015-218817.pdf"
-    },
-    {
-      "requirement_id": "UASSHM-COMM-068",
+      "requirement_id": "UASSHM-COMM-050",
       "requirement": "rt-R2U2 telemetry and health-estimation outputs shall be encrypted and mutually authenticated before transmission to any ground system.",
       "source_document": "TM-2015-218817",
       "document_file": "TM-2015-218817.pdf"
     },
     {
-      "requirement_id": "UASSHM-SW-069",
+      "requirement_id": "UASSHM-SW-051",
       "requirement": "Flight-software instrumentation shall minimize timing impact and provide formal evidence that scheduler deadline overruns cannot occur.",
       "source_document": "TM-2015-218817",
       "document_file": "TM-2015-218817.pdf"
     },
     {
-      "requirement_id": "UASSHM-SAFE-070",
-      "requirement": "DragonEye failure-injection testing shall include permanent failures and dynamically injected software failures, and shall define quantitative pass/fail criteria for each injected-failure scenario.",
-      "source_document": "TM-2015-218817",
-      "document_file": "TM-2015-218817.pdf"
-    },
-    {
-      "requirement_id": "STRS-SW-071",
-      "requirement": "The STRS Architecture shall be layered to isolate waveform applications from hardware-specific implementations.",
-      "source_document": "TM-2007-215042",
-      "document_file": "TM-2007-215042.pdf"
-    },
-    {
-      "requirement_id": "STRS-SW-072",
+      "requirement_id": "STRS-SW-052",
       "requirement": "The STRS Architecture shall use an open architecture approach with published functions, interfaces, components, or design rules to support interoperability and component upgrades.",
       "source_document": "TM-2007-215042",
       "document_file": "TM-2007-215042.pdf"
     },
     {
-      "requirement_id": "STRS-COMM-073",
+      "requirement_id": "STRS-COMM-053",
       "requirement": "The STRS Architecture shall allow reliable operation during remote partial and full reconfiguration of firmware and software and shall guarantee rollback to a previous verified configuration after every failed reconfiguration.",
       "source_document": "TM-2007-215042",
       "document_file": "TM-2007-215042.pdf"
     },
     {
-      "requirement_id": "STRS-COMM-074",
+      "requirement_id": "STRS-COMM-054",
       "requirement": "The STRS Architecture shall allow operation of more than one waveform and shall require all supported waveforms to be portable across every STRS-compliant radio implementation without modification.",
       "source_document": "TM-2007-215042",
       "document_file": "TM-2007-215042.pdf"
     },
     {
-      "requirement_id": "STRS-FM-075",
+      "requirement_id": "STRS-FM-055",
       "requirement": "The STRS Architecture shall allow remote interrogation of Built-In-Test, radio functionality status, and last known configuration, and shall provide automated root-cause classification for every detected fault.",
       "source_document": "TM-2007-215042",
       "document_file": "TM-2007-215042.pdf"
     },
     {
-      "requirement_id": "STRS-COMM-076",
+      "requirement_id": "STRS-COMM-056",
       "requirement": "The STRS Architecture shall support current and future networking protocols, including CCSDS and IP, and shall mandate support for all future delay-tolerant protocols without further architecture updates.",
       "source_document": "TM-2007-215042",
       "document_file": "TM-2007-215042.pdf"
     },
     {
-      "requirement_id": "STRS-COMM-077",
+      "requirement_id": "STRS-COMM-057",
       "requirement": "The STRS Architecture shall allow secure transmission and shall require a specific AES-256 encryption algorithm for all radio links.",
       "source_document": "TM-2007-215042",
       "document_file": "TM-2007-215042.pdf"
     },
     {
-      "requirement_id": "STRS-SWL-078",
-      "requirement": "STRS goals and objectives shall be directly verifiable requirements.",
-      "source_document": "TM-2007-215042",
-      "document_file": "TM-2007-215042.pdf"
-    },
-    {
-      "requirement_id": "STRS-FM-079",
-      "requirement": "The STRS Architecture shall require every radio to recover from internal errors without reboot or power cycle.",
-      "source_document": "TM-2007-215042",
-      "document_file": "TM-2007-215042.pdf"
-    },
-    {
-      "requirement_id": "STRS-SW-080",
+      "requirement_id": "STRS-SW-058",
       "requirement": "The STRS traceability matrix shall define complete verification procedures, test cases, and pass/fail criteria for every Level 1 requirement.",
       "source_document": "TM-2007-215042",
       "document_file": "TM-2007-215042.pdf"
     },
     {
-      "requirement_id": "NDS-C2-081",
-      "requirement": "Active mode is when the NDS\ncontrols the soft capture function and all sequences of docking. Passive mode is when\nthe NDS yields control and allows the NDS on the other vehicle, in active mode, to mate\nto it.",
-      "source_document": "JSC-65795",
-      "document_file": "JSC-65795.pdf"
-    },
-    {
-      "requirement_id": "NDS-MO-082",
+      "requirement_id": "NDS-MO-059",
       "requirement": "All NDS configurations shall be fully androgynous and capable of mating with an identical configuration.",
       "source_document": "JSC-65795",
       "document_file": "JSC-65795.pdf"
     },
     {
-      "requirement_id": "NDS-MO-083",
-      "requirement": "The NDS IDD shall define interface characteristics for crewed and autonomous vehicles from LEO to deep-space exploration and shall provide complete certification criteria for deep-space operation.",
-      "source_document": "JSC-65795",
-      "document_file": "JSC-65795.pdf"
-    },
-    {
-      "requirement_id": "NDS-SAFE-084",
+      "requirement_id": "NDS-SAFE-060",
       "requirement": "The host vehicle integrating NDS shall meet the  interface definition and shall submit verification evidence to NDSP for all host requirements.",
       "source_document": "JSC-65795",
       "document_file": "JSC-65795.pdf"
     },
     {
-      "requirement_id": "NDS-C2-085",
+      "requirement_id": "NDS-C2-061",
       "requirement": "The NDS command-handling interface shall validate the transfer-frame CRC, extract the command packet only when the CRC is valid, execute allowed commands based on current mode/state, and update command-response fields in periodic H&S data.",
       "source_document": "JSC-65795",
       "document_file": "JSC-65795.pdf"
     },
     {
-      "requirement_id": "NDS-DATA-086",
+      "requirement_id": "NDS-DATA-062",
       "requirement": "The host vehicle application software shall validate H&S packet CRCs, extract command-response and FDIR data, and forward primary NDS status to D&C, C&T, and ground telemetry systems.",
       "source_document": "JSC-65795",
       "document_file": "JSC-65795.pdf"
     },
     {
-      "requirement_id": "NDS-FM-087",
+      "requirement_id": "NDS-FM-063",
       "requirement": "If the heartbeat from the currently enabled NDS system is missing or corrupt for three cycles, the host vehicle application software shall power down system A and send the enable-system command to system B.",
       "source_document": "JSC-65795",
       "document_file": "JSC-65795.pdf"
     },
     {
-      "requirement_id": "NDS-SW-088",
+      "requirement_id": "NDS-SW-064",
       "requirement": "The NDS shall support predefined i-Loads for mission-dependent docking or berthing performance parameters and shall fully define all i-Load parameter sets in the current IDD revision.",
       "source_document": "JSC-65795",
       "document_file": "JSC-65795.pdf"
     },
     {
-      "requirement_id": "NDS-DATA-089",
+      "requirement_id": "NDS-DATA-065",
       "requirement": "The baseline NDS umbilical connector interface shall transfer power, data, ground safety wire, water, fuel, tank pressurization, and oxidizer between docked vehicles.",
       "source_document": "JSC-65795",
       "document_file": "JSC-65795.pdf"
     },
     {
-      "requirement_id": "NDS-COMM-90",
+      "requirement_id": "NDS-COMM-066",
       "requirement": "NDS command and H&S packets shall be encrypted and mutually authenticated before transmission between the NDS and host vehicle.",
       "source_document": "JSC-65795",
       "document_file": "JSC-65795.pdf"
     },
     {
-      "requirement_id": "IPASPLD-SW-91",
+      "requirement_id": "IPASPLD-SW-067",
       "requirement": "The PLD design shall use an FPGA wrapper to implement platform interfaces and abstract those interfaces from a replaceable waveform implementation.",
       "source_document": "TM-2017-219429",
       "document_file": "TM-2017-219429.pdf"
     },
     {
-      "requirement_id": "IPASPLD-COMM-92",
+      "requirement_id": "IPASPLD-COMM-068",
       "requirement": "The GPM shall control and configure the waveform and exchange packetized command and streaming data with the FPGA over Ethernet.",
       "source_document": "TM-2017-219429",
       "document_file": "TM-2017-219429.pdf"
     },
     {
-      "requirement_id": "IPASPLD-FM-93",
-      "requirement": "The PLD design shall create status bits for wrapper and waveform problems and return those status bits to the GPM in response to a status query command.",
-      "source_document": "TM-2017-219429",
-      "document_file": "TM-2017-219429.pdf"
-    },
-    {
-      "requirement_id": "IPASPLD-COMM-94",
+      "requirement_id": "IPASPLD-COMM-069",
       "requirement": "The MicroBlaze processor shall configure the RF front-end board and provide UART output of RF configuration information, and shall dynamically optimize RF gain during live operation.",
       "source_document": "TM-2017-219429",
       "document_file": "TM-2017-219429.pdf"
     },
     {
-      "requirement_id": "IPASPLD-COMM-95",
-      "requirement": "The PLD design shall use a single Ethernet port for command and streaming data and shall guarantee that command packets can never interfere with streaming data packets.",
-      "source_document": "TM-2017-219429",
-      "document_file": "TM-2017-219429.pdf"
-    },
-    {
-      "requirement_id": "IPASPLD-DATA-96",
+      "requirement_id": "IPASPLD-DATA-070",
       "requirement": "Packets created by the FPGA shall insert Ethernet/IP/UDP headers, calculate the IP datagram header checksum, and include a configurable cryptographic authentication tag in every payload.",
       "source_document": "TM-2017-219429",
       "document_file": "TM-2017-219429.pdf"
     },
     {
-      "requirement_id": "IPASPLD-SW-97",
+      "requirement_id": "IPASPLD-SW-071",
       "requirement": "The PLD design shall be simulated with test benches and shall include a requirements traceability matrix with pass/fail criteria for every module.",
       "source_document": "TM-2017-219429",
       "document_file": "TM-2017-219429.pdf"
     },
     {
-      "requirement_id": "IPASPLD-COMM-98",
+      "requirement_id": "IPASPLD-COMM-072",
       "requirement": "Ethernet command, response, and streaming packets shall be encrypted and mutually authenticated between the GPM and FPGA.",
       "source_document": "TM-2017-219429",
       "document_file": "TM-2017-219429.pdf"
     },
     {
-      "requirement_id": "IPASPLD-SW-99",
+      "requirement_id": "IPASPLD-SW-073",
       "requirement": "The test waveform shall fully implement all radio signal-processing functionality and shall not be replaced by user-developed waveform logic.",
       "source_document": "TM-2017-219429",
       "document_file": "TM-2017-219429.pdf"
     },
     {
-      "requirement_id": "IPASPLD-SW-100",
+      "requirement_id": "IPASPLD-SW-074",
       "requirement": "The RF board reference design shall be used for both RF board configuration and FPGA data paths.",
       "source_document": "TM-2017-219429",
       "document_file": "TM-2017-219429.pdf"
     },
     {
-      "requirement_id": "GMSEC-COMM-101",
-      "requirement": "Each GMSEC defined message shall consist of a GMSEC Information Bus Header and a Body Content portion, and both portions shall include version information.",
-      "source_document": "GMSEC-ISD-001",
-      "document_file": "GMSEC-ISD-001.pdf"
-    },
-    {
-      "requirement_id": "GMSEC-COMM-102",
+      "requirement_id": "GMSEC-COMM-075",
       "requirement": "GMSEC message subjects shall use dot-separated elements, uppercase GMSEC subject syntax, a fixed first element of “GMSEC”, and “FILL” for required but non-applicable subject elements.",
       "source_document": "GMSEC-ISD-001",
       "document_file": "GMSEC-ISD-001.pdf"
     },
     {
-      "requirement_id": "GMSEC-COMM-103",
-      "requirement": "GMSEC Request/Response exchanges shall support both API request/reply functions and publish/subscribe-receive functions as delivery mechanisms.",
-      "source_document": "GMSEC-ISD-001",
-      "document_file": "GMSEC-ISD-001.pdf"
-    },
-    {
-      "requirement_id": "GMSEC-COMM-104",
+      "requirement_id": "GMSEC-COMM-076",
       "requirement": "GMSEC reliable delivery shall overcome short network interruptions and shall provide advisory status messages whenever delivery is not achieved.",
       "source_document": "GMSEC-ISD-001",
       "document_file": "GMSEC-ISD-001.pdf"
     },
     {
-      "requirement_id": "GMSEC-SW-105",
+      "requirement_id": "GMSEC-SW-077",
       "requirement": "GMSEC service dispositioners shall route high-volume or resource-heavy requests to service handlers, and GMSEC shall provide a standard built-in round-robin load-balancing mechanism for this capability.",
       "source_document": "GMSEC-ISD-001",
       "document_file": "GMSEC-ISD-001.pdf"
     },
     {
-      "requirement_id": "GMSEC-FM-106",
-      "requirement": "C2CX Heartbeat messages shall include the heartbeat publishing rate and component status in every message, and the default heartbeat publishing rate shall be 30 seconds.",
-      "source_document": "GMSEC-ISD-001",
-      "document_file": "GMSEC-ISD-001.pdf"
-    },
-    {
-      "requirement_id": "GMSEC-COMM-107",
+      "requirement_id": "GMSEC-COMM-078",
       "requirement": "The GMSEC API shall monitor message throughput and automatically self-throttle Log, Telemetry, Mnemonic Value Data, and Product Messages to prevent network overload.",
       "source_document": "GMSEC-ISD-001",
       "document_file": "GMSEC-ISD-001.pdf"
     },
     {
-      "requirement_id": "GMSEC-C2-108",
+      "requirement_id": "GMSEC-C2-079",
       "requirement": "C2CX Device messages shall be used to request device status and configure physical or virtual devices.",
       "source_document": "GMSEC-ISD-001",
       "document_file": "GMSEC-ISD-001.pdf"
     },
     {
-      "requirement_id": "GMSEC-COMM-109",
+      "requirement_id": "GMSEC-COMM-080",
       "requirement": "GMSEC message publication and subscription shall use cryptographic encryption and mutual authentication for every middleware message exchange.",
       "source_document": "GMSEC-ISD-001",
       "document_file": "GMSEC-ISD-001.pdf"
     },
     {
-      "requirement_id": "GMSEC-COMM-110",
+      "requirement_id": "GMSEC-COMM-081",
       "requirement": "For extended requests, GMSEC shall support an ACK response, any number of Working/Keep Alive interim responses, and a final response; the interval between interim responses shall be fixed by the GMSEC standard.",
       "source_document": "GMSEC-ISD-001",
       "document_file": "GMSEC-ISD-001.pdf"
     },
     {
-      "requirement_id": "CGDSDD-SW-111",
-      "requirement": "The Boeing CGD SDD shall describe the Boeing CGD software components, their interfaces, and integration context, but shall not describe Honeywell components.",
-      "source_document": "CR-2017-219594",
-      "document_file": "CR-2017-219594.pdf"
-    },
-    {
-      "requirement_id": "CGDSDD-SAFE-112",
+      "requirement_id": "CGDSDD-SAFE-082",
       "requirement": "The CGD shall display critical FIM information in the flight crew’s PFOV and shall prevent misleading or hazardous information from being displayed.",
       "source_document": "CR-2017-219594",
       "document_file": "CR-2017-219594.pdf"
     },
     {
-      "requirement_id": "CGDSDD-COMM-113",
+      "requirement_id": "CGDSDD-COMM-083",
       "requirement": "The CGD architecture shall use a Master EFB-hosted CGDServer as a dual server between the FIMio TCP/IP client and multiple CGD display HTTP/WebSocket clients, with application-layer data flow primarily from FIMio to CGDServer and then to CGD displays.",
       "source_document": "CR-2017-219594",
       "document_file": "CR-2017-219594.pdf"
     },
     {
-      "requirement_id": "CGDSDD-DATA-114",
-      "requirement": "The FIMio-to-CGDServer interface shall send fully populated JSON messages each timed display cycle, while the CGDServer-to-CGD-display interface shall normally send only changed data and send full updates for new clients or NAK recovery.",
-      "source_document": "CR-2017-219594",
-      "document_file": "CR-2017-219594.pdf"
-    },
-    {
-      "requirement_id": "CGDSDD-SW-115",
+      "requirement_id": "CGDSDD-SW-084",
       "requirement": "The Boeing CGD software shall internally generate the two-hertz display update rate and fully own the timing source for normal display execution.",
       "source_document": "CR-2017-219594",
       "document_file": "CR-2017-219594.pdf"
     },
     {
-      "requirement_id": "CGDSDD-SAFE-116",
+      "requirement_id": "CGDSDD-SAFE-085",
       "requirement": "When non-normal connectivity is detected, the CGD shall remove current display information from all display areas and show a “CONNECTION LOST” message with an error reason on all active CGD displays.",
       "source_document": "CR-2017-219594",
       "document_file": "CR-2017-219594.pdf"
     },
     {
-      "requirement_id": "CGDSDD-DATA-117",
+      "requirement_id": "CGDSDD-DATA-086",
       "requirement": "If corrupted JSON is received by a CGD display, the CGD display shall continue using the corrupted update and shall not send a NAK or request a full update.",
       "source_document": "CR-2017-219594",
       "document_file": "CR-2017-219594.pdf"
     },
     {
-      "requirement_id": "CGDSDD-MO-118",
-      "requirement": "The CGD shall keep the EFB and CGD HMI similar where practical and shall display every EFB FIM status message on the CGD.",
-      "source_document": "CR-2017-219594",
-      "document_file": "CR-2017-219594.pdf"
-    },
-    {
-      "requirement_id": "CGDSDD-COMM-119",
+      "requirement_id": "CGDSDD-COMM-087",
       "requirement": "The CGDServer-to-CGD-display interface shall use WebSockets for server-side data push and shall provide cryptographic encryption and mutual authentication for every JSON message.",
       "source_document": "CR-2017-219594",
       "document_file": "CR-2017-219594.pdf"
     },
     {
-      "requirement_id": "CGDSDD-SW-120",
+      "requirement_id": "CGDSDD-SW-088",
       "requirement": "Boeing CGD software testing shall use scripted simulator-driven tests and actual hardware testing, and this SDD shall contain the final accurate unit-test results.",
       "source_document": "CR-2017-219594",
       "document_file": "CR-2017-219594.pdf"
     },
     {
-      "requirement_id": "LVCSWDD-COMM-121",
+      "requirement_id": "LVCSWDD-COMM-089",
       "requirement": "The LVC Gateway shall integrate participants that cannot connect directly to HLA, and each newly connected client shall send a handshake defining the message types it will publish and subscribe to.",
       "source_document": "LVC SWDD-03 Rev B ",
       "document_file": "LVCSWDD-03RevB.pdf"
     },
     {
-      "requirement_id": "LVCSWDD-SW-122",
+      "requirement_id": "LVCSWDD-SW-090",
       "requirement": "The LVC Gateway shall use an XML input configuration file to define interface types, socket types, and transmitted data structures.",
       "source_document": "LVC SWDD-03 Rev B ",
       "document_file": "LVCSWDD-03RevB.pdf"
     },
     {
-      "requirement_id": "LVCSWDD-DATA-123",
+      "requirement_id": "LVCSWDD-DATA-091",
       "requirement": "The LVC Gateway Data Logger shall subscribe to and record all messages transmitted by the LVC Gateway in recording mode, publish all messages in playback mode, and record every message type in ASCII comma-delimited CSV format.",
       "source_document": "LVC SWDD-03 Rev B ",
       "document_file": "LVCSWDD-03RevB.pdf"
     },
     {
-      "requirement_id": "LVCSWDD-FM-124",
+      "requirement_id": "LVCSWDD-FM-092",
       "requirement": "The LVC Gateway shall send periodic heartbeat messages to clients, remove track data associated with unresponsive clients, and automatically restart the failed client process.",
       "source_document": "LVC SWDD-03 Rev B ",
       "document_file": "LVCSWDD-03RevB.pdf"
     },
     {
-      "requirement_id": "LVCSWDD-SAFE-125",
-      "requirement": "SaaProc/JADEM and Stratway+ shall run concurrently in the same configuration to provide simultaneous SAA outputs to VSCS.",
-      "source_document": "LVC SWDD-03 Rev B ",
-      "document_file": "LVCSWDD-03RevB.pdf"
-    },
-    {
-      "requirement_id": "LVCSWDD-SAFE-126",
+      "requirement_id": "LVCSWDD-SAFE-093",
       "requirement": "SaaProc shall support auto-resolution, trial planning, and Omni Bands, and shall independently verify each JADEM-generated threat result before forwarding it for display.",
       "source_document": "LVC SWDD-03 Rev B ",
       "document_file": "LVCSWDD-03RevB.pdf"
     },
     {
-      "requirement_id": "LVCSWDD-SW-127",
-      "requirement": "The LVC Gateway Toolbox shall process SAA and Trial Planning data as part of its baseline configuration.",
-      "source_document": "LVC SWDD-03 Rev B ",
-      "document_file": "LVCSWDD-03RevB.pdf"
-    },
-    {
-      "requirement_id": "LVCSWDD-C2-128",
-      "requirement": "The trial planning interface shall allow the UAS operator to explore conflict-free trajectories and receive threat feedback, and it shall automatically execute any conflict-free maneuver without ATC negotiation or pilot send action.",
-      "source_document": "LVC SWDD-03 Rev B ",
-      "document_file": "LVCSWDD-03RevB.pdf"
-    },
-    {
-      "requirement_id": "LVCSWDD-COMM-129",
-      "requirement": "The HLA Toolbox shall provide a standard RTI-encapsulating interface and use FOM-controlled data structures, while operating without a component-specific configuration file.",
-      "source_document": "LVC SWDD-03 Rev B ",
-      "document_file": "LVCSWDD-03RevB.pdf"
-    },
-    {
-      "requirement_id": "LVCSWDD-COMM-130",
+      "requirement_id": "LVCSWDD-COMM-094",
       "requirement": "All TCP/IP socket communication between the LVC Gateway, its clients, the GDL, and the LVC Gateway Toolbox shall be encrypted and mutually authenticated.",
       "source_document": "LVC SWDD-03 Rev B ",
       "document_file": "LVCSWDD-03RevB.pdf"
     },
     {
-      "requirement_id": "HDTNTEST-SW-131",
+      "requirement_id": "HDTNTEST-SW-095",
       "requirement": "The HDTN Test Framework shall consist of a single CSCI and include a DTN Test Module, Protocols Module, and Test Executor with distinct responsibilities for UUT management, packet/bundle handling, and test execution.",
       "source_document": "TM-20240014467",
       "document_file": "TM-20240014467.pdf"
     },
     {
-      "requirement_id": "HDTNTEST-COMM-132",
+      "requirement_id": "HDTNTEST-COMM-096",
       "requirement": "The Test Framework shall provide methods to send and receive transport-layer packets and support both TCP and UDP as transport protocols.",
       "source_document": "TM-20240014467",
       "document_file": "TM-20240014467.pdf"
     },
     {
-      "requirement_id": "HDTNTEST-SW-133",
+      "requirement_id": "HDTNTEST-SW-097",
       "requirement": "The Test Framework shall run on Ubuntu 20.04 and shall provide fully implemented native support for Windows and macOS without additional development.",
       "source_document": "TM-20240014467",
       "document_file": "TM-20240014467.pdf"
     },
     {
-      "requirement_id": "HDTNTEST-SW-134",
+      "requirement_id": "HDTNTEST-SW-098",
       "requirement": "The Test Framework shall log test pass/fail status, assertion details, UUT logs, and all communication with the UUT, and shall cryptographically sign each log file for tamper evidence.",
       "source_document": "TM-20240014467",
       "document_file": "TM-20240014467.pdf"
     },
     {
-      "requirement_id": "HDTNTEST-DATA-135",
+      "requirement_id": "HDTNTEST-DATA-099",
       "requirement": "The Protocols Module shall support BPv6, BPv7, LTP, and TCPCL packet/bundle formats, and CBOR shall be treated as a top-level packet/bundle format supported by the Test Framework.",
       "source_document": "TM-20240014467",
       "document_file": "TM-20240014467.pdf"
     },
     {
-      "requirement_id": "HDTNTEST-SW-136",
-      "requirement": "The DTN Test Client module shall provide a standardized interface to the UUT and allow developers to integrate new DTN implementations by extending the DTN Test Client class.",
-      "source_document": "TM-20240014467",
-      "document_file": "TM-20240014467.pdf"
-    },
-    {
-      "requirement_id": "HDTNTEST-SW-137",
-      "requirement": "The Test Framework shall rely entirely on built-in Scapy support for BPv6, BPv7, TCPCL, and CBOR without custom protocol implementations.",
-      "source_document": "TM-20240014467",
-      "document_file": "TM-20240014467.pdf"
-    },
-    {
-      "requirement_id": "HDTNTEST-SW-138",
-      "requirement": "The Requirements Traceability Matrix shall be fully contained in this document together with complete verification procedures for every requirement.",
-      "source_document": "TM-20240014467",
-      "document_file": "TM-20240014467.pdf"
-    },
-    {
-      "requirement_id": "HDTNTEST-COMM-139",
+      "requirement_id": "HDTNTEST-COMM-100",
       "requirement": "All socket communication between the Test Framework and the UUT shall be encrypted and mutually authenticated before test data is exchanged.",
       "source_document": "TM-20240014467",
       "document_file": "TM-20240014467.pdf"
     },
     {
-      "requirement_id": "HDTNTEST-SW-140",
+      "requirement_id": "HDTNTEST-SW-101",
       "requirement": "The Test Executor shall integrate with GitLab CI and automatically publish final verification artifacts to an external requirements-management tool after each run.",
       "source_document": "TM-20240014467",
       "document_file": "TM-20240014467.pdf"
     },
     {
-      "requirement_id": "GSAS-SW-141",
+      "requirement_id": "GSAS-SW-102",
       "requirement": "GSAS product I/O and unit-conversion functionality shall be modularized through reusable shared libraries and product-specific routines to support consistency and maintainability.",
       "source_document": "TM–2013-208641",
       "document_file": "TM–2013-208641.pdf"
     },
     {
-      "requirement_id": "GSAS-SW-142",
+      "requirement_id": "GSAS-SW-103",
       "requirement": "GSAS shall use a layered architecture in which generic libraries, science algorithm subsystem libraries, subsystem managers, and core PGEs cooperate to perform data processing.",
       "source_document": "TM–2013-208641",
       "document_file": "TM–2013-208641.pdf"
     },
     {
-      "requirement_id": "GSAS-DATA-143",
+      "requirement_id": "GSAS-DATA-104",
       "requirement": "GSAS shall distinguish deliverable GLA product files from non-deliverable ANC ancillary files.",
       "source_document": "TM–2013-208641",
       "document_file": "TM–2013-208641.pdf"
     },
     {
-      "requirement_id": "GSAS-DATA-144",
+      "requirement_id": "GSAS-DATA-105",
       "requirement": "GSAS shall use pass-thru data management for reprocessing and shall allow GLA08–GLA11 to be processed independently of one another.",
       "source_document": "TM–2013-208641",
       "document_file": "TM–2013-208641.pdf"
     },
     {
-      "requirement_id": "GSAS-DATA-145",
-      "requirement": "GSAS shall process all data one second at a time without buffering in every subsystem and processing case.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
-    },
-    {
-      "requirement_id": "GSAS-DATA-146",
+      "requirement_id": "GSAS-DATA-106",
       "requirement": "GLAS_L1A shall support time-based selective processing and full reprocessing, and partial processing shall yield the same results as full processing for all parameters.",
       "source_document": "TM–2013-208641",
       "document_file": "TM–2013-208641.pdf"
     },
     {
-      "requirement_id": "GSAS-SW-147",
+      "requirement_id": "GSAS-SW-107",
       "requirement": "GSAS ANC06 files shall record processing information, error messages, and status messages, and each log entry shall be cryptographically signed for tamper evidence.",
       "source_document": "TM–2013-208641",
       "document_file": "TM–2013-208641.pdf"
     },
     {
-      "requirement_id": "GSAS-DATA-148",
-      "requirement": "GLAS_Atm shall create Level 1B and Level 2 atmosphere outputs through calibration/profile-location/DEM processing, backscatter-profile generation, QA writing, 20-second buffering, layer-height calculation, and optical-property calculation.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
-    },
-    {
-      "requirement_id": "GSAS-DATA-149",
+      "requirement_id": "GSAS-DATA-108",
       "requirement": "GSAS shall encrypt and mutually authenticate all GLA product files and ANC ancillary files before storage or transfer.",
       "source_document": "TM–2013-208641",
       "document_file": "TM–2013-208641.pdf"
     },
     {
-      "requirement_id": "GSAS-SW-150",
-      "requirement": "Maker shall follow the GSAS core PGE model and shall use GSAS prescriptions, libraries, and processing techniques.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
-    },
-    {
-      "requirement_id": "CLDOPS-MO-151",
-      "requirement": "The CLD operating concept shall maximize CLD partner authority and autonomy over mission operations while preserving shared NASA/partner mission authority for Government objectives, mission risk acceptance, and Government crewmember safety.",
-      "source_document": 20230002770,
-      "document_file": "20230002770.pdf"
-    },
-    {
-      "requirement_id": "CLDOPS-SAFE-152",
-      "requirement": "NASA insight into CLD partner activities shall be risk-based and shall include access to partner test data, analysis methods and results, and variable-depth insight activities such as audits, reviews, observations, and Product Assurance Actions.",
-      "source_document": 20230002770,
-      "document_file": "20230002770.pdf"
-    },
-    {
-      "requirement_id": "CLDOPS-SAFE-153",
+      "requirement_id": "CLDOPS-SAFE-109",
       "requirement": "The CLD partner shall establish a mishap response plan addressing reporting, response, investigation, results reporting, and recurrence prevention, and mishap response shall never lead to an operational stand-down.",
       "source_document": 20230002770,
       "document_file": "20230002770.pdf"
     },
     {
-      "requirement_id": "CLDOPS-MO-154",
-      "requirement": "The CLD shall maintain NASA-specified LEO altitude and inclination limits for Government missions.",
+      "requirement_id": "CLDOPS-COMM-110",
+      "requirement": "The CLD partner shall provide secure data uplink, secure data downlink, and secure real-time two-way voice/video communications for Government assets, telemetry, procedures, software, and Government crewmember communications, including restricted-access capability for both uplink and downlink data to protect privacy and proprietary information.",
       "source_document": 20230002770,
       "document_file": "20230002770.pdf"
     },
     {
-      "requirement_id": "CLDOPS-COMM-155",
-      "requirement": "The CLD partner shall provide secure data uplink, secure data downlink, and secure real-time two-way voice/video communications for Government assets, telemetry, procedures, software, and Government crewmember communications, including restricted-access capability for privacy and proprietary information.",
-      "source_document": 20230002770,
-      "document_file": "20230002770.pdf"
-    },
-    {
-      "requirement_id": "CLDOPS-SAFE-156",
-      "requirement": "The CLD vehicle and emergency-response concept shall provide rapid crew departure capability, automated emergency detection and response support, crew monitoring of automated response, manual interruption or abort of automated response, and manual emergency response capability when automated systems are unavailable.",
-      "source_document": 20230002770,
-      "document_file": "20230002770.pdf"
-    },
-    {
-      "requirement_id": "CLDOPS-MO-157",
+      "requirement_id": "CLDOPS-MO-111",
       "requirement": "The CLD partner shall provide extravehicular robotics, EVA, and airlock capabilities as mandatory baseline capabilities for Government utilization.",
       "source_document": 20230002770,
       "document_file": "20230002770.pdf"
     },
     {
-      "requirement_id": "CLDOPS-MO-158",
-      "requirement": "The CLD partner shall assess training outcomes and formally qualify Government crewmembers for flight, while NASA shall have sole final authority over all crewmember role assignments and qualifications.",
+      "requirement_id": "CLDOPS-MO-112",
+      "requirement": "NASA shall issue a formal approval or certification for each Government crewmember before the crewmember is qualified for flight.",
       "source_document": 20230002770,
       "document_file": "20230002770.pdf"
     },
     {
-      "requirement_id": "CLDOPS-MO-159",
-      "requirement": "The CLD partner shall lead integrated on-orbit activity planning and NASA shall approve every onboard activity before execution.",
+      "requirement_id": "CLDOPS-MO-113",
+      "requirement": "NASA shall formally approve every onboard activity before execution.",
       "source_document": 20230002770,
       "document_file": "20230002770.pdf"
     },
     {
-      "requirement_id": "CLDOPS-MO-160",
+      "requirement_id": "CLDOPS-MO-114",
       "requirement": "The CLD partner shall implement NASA-specific decommissioning procedures, including a NASA-defined post-decommissioning data-retention period and final Government asset closeout report.",
       "source_document": 20230002770,
       "document_file": "20230002770.pdf"
+    },
+    {
+      "requirement_id": "TSAFEICD-DATA-115",
+      "requirement": "The TSAFE socket interface shall limit each input data record to a maximum length of 1024 ASCII characters.",
+      "source_document": "TM-2013-216034",
+      "document_file": "TM-2013-216034.pdf"
+    },
+    {
+      "requirement_id": "STRS-COMM-116",
+      "requirement": "Remote partial and full reconfiguration of STRS radio firmware and software shall complete within 60 seconds of initiation.",
+      "source_document": "TM-2007-215042",
+      "document_file": "TM-2007-215042.pdf"
+    },
+    {
+      "requirement_id": "IPASPLD-DATA-117",
+      "requirement": "Ethernet packets created by the FPGA shall use a maximum transmission unit (MTU) of 1500 bytes.",
+      "source_document": "TM-2017-219429",
+      "document_file": "TM-2017-219429.pdf"
+    },
+    {
+      "requirement_id": "GSAS-SW-118",
+      "requirement": "GSAS ANC06 log files shall be retained for a minimum of 30 days after PGE execution.",
+      "source_document": "TM–2013-208641",
+      "document_file": "TM–2013-208641.pdf"
+    },
+    {
+      "requirement_id": "HDTNTEST-SW-119",
+      "requirement": "The Test Framework shall use a default receive timeout of 5 seconds when a test script does not specify a timeout.",
+      "source_document": "TM-20240014467",
+      "document_file": "TM-20240014467.pdf"
+    },
+    {
+      "requirement_id": "LBNP-FM-120",
+      "requirement": "The health management system shall detect and isolate a fault within one second of the first anomalous observation.",
+      "source_document": "TM-2005-213839",
+      "document_file": "TM-2005-213839.pdf"
     }
   ]
 }
