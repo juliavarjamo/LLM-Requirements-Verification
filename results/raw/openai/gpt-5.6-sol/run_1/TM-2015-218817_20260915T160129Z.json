@@ -1,0 +1,100 @@
+{
+  "results": [
+    {
+      "requirement_id": "UASSHM-FM-046",
+      "classification": "FC",
+      "justification": "The document explicitly states that the Bayesian network receives temporal-specification results as evidence and produces posterior marginals for health nodes corresponding to failure modes.",
+      "evidence": [
+        {
+          "excerpt": "The results of the temporal specifications S1, . . . , S6 alone are not sufficient to disambiguate the different failure modes. We are using the Bayesian network as shown in Figure 3.6A, which receives, as evidence, the results of each specification Si and produces posterior marginals of the health nodes for the various failure modes.",
+          "location": "Page 44, Section 3.6.1"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "UASSHM-SW-047",
+      "classification": "FC",
+      "justification": "The monitoring task reads data at gathered addresses, and the document explicitly states that these data are never written by the monitoring task.",
+      "evidence": [
+        {
+          "excerpt": "The data that is stored at the gathered addresses are read only during the monitoring task and never written.",
+          "location": "Page 60, Section 4.1.4"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "UASSHM-SW-048",
+      "classification": "PC",
+      "justification": "The document establishes adaptation to new temporal specifications without rerunning CAD or compilation tools. It does not establish autonomous, operator-free mission health-model updates during flight; instead, it describes a manual model-development process and loading updated models between missions.",
+      "evidence": [
+        {
+          "excerpt": "We synthesize rt-R2U2 once and generate a configuration, similar to machine code, to interconnect and configure the static hardware observer blocks of rt-R2U2, adapting to new specifications without running CAD or compilation tools like previous approaches.",
+          "location": "Pages 16–17, Section 2.1.2"
+        },
+        {
+          "excerpt": "In a manual process (Figure 3.3) we develop the health model in our framework, which is comprised of temporal components (LTL and MTL specifications), Bayesian networks (BNs), and signal processing.",
+          "location": "Page 38, Section 3.3"
+        },
+        {
+          "excerpt": "Furthermore, new or updated health models can be loaded onto the FPGA quickly between missions without having to re-synthesize its entire configuration in a time-consuming process.",
+          "location": "Page 47, Section 3.7"
+        }
+      ],
+      "gap_or_conflict": "Autonomous updating of mission health models during flight without operator involvement is not established."
+    },
+    {
+      "requirement_id": "UASSHM-SW-049",
+      "classification": "NC",
+      "justification": "The requirement calls for modifying monitored flight-control variables, but the documented architecture deliberately uses read-only access and states that monitored data are never written.",
+      "evidence": [
+        {
+          "excerpt": "The data that is stored at the gathered addresses are read only during the monitoring task and never written.",
+          "location": "Page 60, Section 4.1.4"
+        },
+        {
+          "excerpt": "The RX-Line of the APM stays unconnected in order to avoid any communication from the Parallella to the APM Board.",
+          "location": "Page 58, Section 4.1.3.4"
+        }
+      ],
+      "gap_or_conflict": "The required modification of unsafe monitored flight-control variables is incompatible with the documented read-only monitoring behavior and the absence of a communication path from rt-R2U2 to the APM."
+    },
+    {
+      "requirement_id": "UASSHM-COMM-050",
+      "classification": "II",
+      "justification": "The document describes transferring health-related results to a host PC and communication with a ground control station, but it does not specify encryption or mutual authentication for those transmissions.",
+      "evidence": [
+        {
+          "excerpt": "After each execution cycle, the evaluation is paused and the memory dump is transferred to the host PC for further analysis.",
+          "location": "Page 40, Section 3.3.2"
+        },
+        {
+          "excerpt": "Communication: RC receiver to directly control the Motors/Servos from Ground, Telemetry Modem for communication between the Software and the Ground Control Station",
+          "location": "Page 54, Section 4.1.2"
+        }
+      ],
+      "gap_or_conflict": "No encryption mechanism, mutual-authentication mechanism, or requirement that both be applied before transmission to any ground system is documented."
+    },
+    {
+      "requirement_id": "UASSHM-SW-051",
+      "classification": "PC",
+      "justification": "The document establishes measures intended to minimize instrumentation timing impact. It does not provide formal evidence proving that scheduler deadline overruns cannot occur; it only describes collecting task statistics to check for overruns during testing.",
+      "evidence": [
+        {
+          "excerpt": "With this approach, we are limiting the timing influence of the SW by the instrumentation to the point in time when the software is initialized.",
+          "location": "Page 60, Section 4.1.4"
+        },
+        {
+          "excerpt": "In order to avoid a delay during the transmission of the data via the UART interface, only non-blocking transmission is used.",
+          "location": "Page 60, Section 4.1.4"
+        },
+        {
+          "excerpt": "This task statistics were used during the testing phase to check if any of the tasks overrun their deadlines due to the instrumentation.",
+          "location": "Page 60, Section 4.1.4"
+        }
+      ],
+      "gap_or_conflict": "Formal evidence that scheduler deadline overruns cannot occur is not provided."
+    }
+  ]
+}

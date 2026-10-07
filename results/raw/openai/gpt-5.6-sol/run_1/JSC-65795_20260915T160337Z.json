@@ -1,0 +1,168 @@
+{
+  "results": [
+    {
+      "requirement_id": "NDS-MO-059",
+      "classification": "NC",
+      "justification": "The document explicitly identifies exceptions to full androgyny: the -302 cannot mate with an identical configuration, and the -304 cannot operate in passive mode.",
+      "evidence": [
+        {
+          "excerpt": "The NDS (-301, -303, and -305) configurations are fully androgynous, meaning they are capable of mating to an identical configuration. In addition, the fully androgynous NDS configurations can mate to all other NDS configurations. The exceptions are: NDS (-302) cannot mate to its identical configuration and NDS (-304) cannot operate as a configuration in passive mode.",
+          "location": "Section 3.1, page 3-1"
+        }
+      ],
+      "gap_or_conflict": "The requirement applies to all configurations, but the document explicitly states that -302 cannot mate with an identical configuration and -304 cannot operate in passive mode."
+    },
+    {
+      "requirement_id": "NDS-SAFE-060",
+      "classification": "PC",
+      "justification": "The document requires a host integrating NDS to meet the Section 5.0 interface definition and makes the host responsible for verification. It does not require submission of verification evidence to NDSP.",
+      "evidence": [
+        {
+          "excerpt": "The host vehicle integrating NDS shall meet the interface definition in Section 5.0.",
+          "location": "Section 7.0, Table 7-1, R.LIDS.6073, page 7-1"
+        },
+        {
+          "excerpt": "The NDSP is not responsible for verification of these requirements. It is incumbent on the host to perform any analysis or test necessary to meet these requirements.",
+          "location": "Section 7.0, page 7-1"
+        }
+      ],
+      "gap_or_conflict": "Submission of verification evidence to NDSP for all host requirements is not established."
+    },
+    {
+      "requirement_id": "NDS-C2-061",
+      "classification": "FC",
+      "justification": "The documented command-processing sequence establishes CRC validation, conditional packet extraction, mode/state-dependent execution, and updating command-response fields in the periodic H&S packet.",
+      "evidence": [
+        {
+          "excerpt": "1. The NDS validates the CRC of the transfer frame containing the command packet.",
+          "location": "Section 5.4.1.1, page 5-30"
+        },
+        {
+          "excerpt": "2. The NDS extracts the command packet from the transfer frame when the transfer frame contains a valid CRC.",
+          "location": "Section 5.4.1.1, page 5-30"
+        },
+        {
+          "excerpt": "3. The NDS executes the command if the command is allowed in the current system Mode/State.",
+          "location": "Section 5.4.1.1, page 5-30"
+        },
+        {
+          "excerpt": "4. The NDS updates the command response fields in the periodic H&S packet.",
+          "location": "Section 5.4.1.1, page 5-30"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "NDS-DATA-062",
+      "classification": "PC",
+      "justification": "The host application software is documented as validating CRCs, extracting command-response and FDIR data, and forwarding primary-system status to D&C and C&T. Forwarding to ground telemetry systems is not established.",
+      "evidence": [
+        {
+          "excerpt": "c. The host vehicle’s application software receives the H&S packet for system A and/or system B, and the following actions are performed:",
+          "location": "Section 5.4.1.2, page 5-32"
+        },
+        {
+          "excerpt": "1. The CRC is validated.",
+          "location": "Section 5.4.1.2, page 5-32"
+        },
+        {
+          "excerpt": "2. H&S data required for command responses and FDIR is extracted from the packet.",
+          "location": "Section 5.4.1.2, page 5-32"
+        },
+        {
+          "excerpt": "3. The primary system H&S packet is then packaged within a vehicle-level packet and forwarded to required subsystems [i.e., Display and Control (D&C), Communication and Tracking (C&T)] (Note: An assumption has been made that only the primary NDS status will be sent to other applications.)",
+          "location": "Section 5.4.1.2, page 5-32"
+        }
+      ],
+      "gap_or_conflict": "The document does not establish forwarding primary NDS status to ground telemetry systems."
+    },
+    {
+      "requirement_id": "NDS-FM-063",
+      "classification": "FC",
+      "justification": "The document explicitly specifies the three-cycle missing-or-corrupt heartbeat condition and the required system A power-down and system B enable command.",
+      "evidence": [
+        {
+          "excerpt": "2. During each processing cycle, the host vehicle’s application software checks that the periodic heartbeat was received. If the heartbeat is missing or corrupt for three cycles from currently enabled system (redundant string), then:",
+          "location": "Section 5.4.1.3, page 5-34"
+        },
+        {
+          "excerpt": "a. The host vehicle’s application software powers down NDS system A.",
+          "location": "Section 5.4.1.3, page 5-34"
+        },
+        {
+          "excerpt": "b. The LIDS_CMD_ENABLE SYSTEM command is sent to NDS system B.",
+          "location": "Section 5.4.1.3, page 5-34"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "NDS-SW-064",
+      "classification": "NC",
+      "justification": "The document establishes the concept of predefined i-Loads for mission-dependent docking or berthing performance, but explicitly states that their full definition is deferred to future revisions.",
+      "evidence": [
+        {
+          "excerpt": "Each required different performance capability of the docking system is set by commanding the NDS to use a predefined initialization load (i-Load) that sets all the performance parameter values needed for that particular docking or berthing operation.",
+          "location": "Section 5.4.1.4, page 5-34"
+        },
+        {
+          "excerpt": "Future revisions of the NDS IDD will further define the i-Load capability.",
+          "location": "Section 5.4.1.4, page 5-34"
+        },
+        {
+          "excerpt": "Provide complete definition of i-Load parameters in Appendix C.",
+          "location": "Appendix I, NDS IDD Open Work, Item 7, page I-2"
+        }
+      ],
+      "gap_or_conflict": "The requirement demands complete i-Load parameter-set definitions in the current revision, while the document explicitly identifies this definition as future and open work."
+    },
+    {
+      "requirement_id": "NDS-DATA-065",
+      "classification": "NC",
+      "justification": "The baseline interface transfers power, data, and ground safety wire, but water, fuel, tank pressurization, and oxidizer are explicitly identified as future block-upgrade capabilities rather than baseline capabilities.",
+      "evidence": [
+        {
+          "excerpt": "These resources are power, data, and ground safety wire for the NDS configurations defined in this IDD. Future block upgrades may add water source and water return capability, fuel, tank pressurization, and oxidizer transfer capability.",
+          "location": "Section 4.3, page 4-35"
+        },
+        {
+          "excerpt": "The NDS will perform water source and water transfer as a future block upgrade capability.",
+          "location": "Section 4.3.2, page 4-39"
+        },
+        {
+          "excerpt": "The NDS will perform fuel transfer as a future block upgrade refueling capability.",
+          "location": "Section 4.3.3, page 4-39"
+        },
+        {
+          "excerpt": "The NDS will perform tank pressurization for fuel and oxidizer transfer as a future block upgrade capability.",
+          "location": "Section 4.3.4, page 4-39"
+        },
+        {
+          "excerpt": "The NDS will perform oxidizer transfer as a future block upgrade refueling capability.",
+          "location": "Section 4.3.5, page 4-39"
+        }
+      ],
+      "gap_or_conflict": "Water, fuel, tank pressurization, and oxidizer transfer are future upgrades, contradicting their required inclusion in the baseline interface."
+    },
+    {
+      "requirement_id": "NDS-COMM-066",
+      "classification": "II",
+      "justification": "The document defines packet structures, CRC error detection, and transmission interfaces, but provides no information establishing encryption or mutual authentication of command and H&S packets.",
+      "evidence": [
+        {
+          "excerpt": "The NDS uses a transfer frame format that includes a sync marker and a 16-bit CRC for Transmit (TX) and Receive (RX) messages.",
+          "location": "Section 5.4.2, page 5-38"
+        },
+        {
+          "excerpt": "The CRC field will be used to ensure that the message was not corrupted during transmission.",
+          "location": "Section 5.4.2, page 5-38"
+        },
+        {
+          "excerpt": "The NDS will transmit packets using two independent serial data (TIA-422-B) command/control paths from the host vehicle as system A and system B.",
+          "location": "Section 5.4.3.1, page 5-39"
+        }
+      ],
+      "gap_or_conflict": "No encryption algorithm, encrypted packet behavior, authentication mechanism, or mutual-authentication process is specified."
+    }
+  ]
+}

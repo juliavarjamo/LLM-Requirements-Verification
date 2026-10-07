@@ -1,0 +1,4 @@
+Model,Results,Dataset Requirements,Coverage,Missing
+openai / gpt-5.6-sol,113,120,0.9416666666666667,7
+anthropic / claude-opus-5,106,120,0.8833333333333333,14
+gemini / gemini-3.8-flash,104,120,0.8666666666666667,16

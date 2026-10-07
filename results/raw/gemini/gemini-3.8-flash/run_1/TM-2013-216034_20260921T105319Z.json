@@ -1,0 +1,115 @@
+{
+  "results": [
+    {
+      "requirement_id": "TSAFEICD-COMM-024",
+      "classification": "FC",
+      "justification": "The document explicitly states that when TSAFE is operated as a server through a socket, input records consist of a line of standard ASCII text with space-delimited data fields.",
+      "evidence": [
+        {
+          "excerpt": "When TSAFE is operated as a server through a socket, the inputs are data records, each consisting of a line of standard ASCII text with data fields delimited by spaces.",
+          "location": "Page 7, INTRODUCTION"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "TSAFEICD-SAFE-025",
+      "classification": "FC",
+      "justification": "The document and Table 1 explicitly establish that Track Update, Vector Amendment, and Altitude Amendment trigger conflict checks, whereas Flight Registration, Route Amendment, Flight Deletion, Wind Data, and IFR Status Change do not.",
+      "evidence": [
+        {
+          "excerpt": "The table shows that three of the record types, the Track Update and Vector and Altitude Amendments, trigger a conflict check between the flight for which the record applies and all the other traffic in the Center.",
+          "location": "Page 8"
+        },
+        {
+          "excerpt": "Flight Registration FLT addFlight No \nRoute Amendment RTE amendRoute No \nVector Amendment VEC assignVector Yes \nAltitude Amendment ALT amendAltitude Yes \nTrack Update TRK updateTracks Yes \nFlight Deletion DEL delFlight No \nWind Data WND loadWindData No \nIFR Status Change IFR setIFRflag No",
+          "location": "Page 8, Table 1"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "TSAFEICD-SAFE-026",
+      "classification": "PC",
+      "justification": "The document clearly defines the fields for conflict alerts (timestamp, conflict pair ID, predicted time to LoS, minimum separation ratio, and predicted positions at minimum separation), but it does not support or include a unique per-alert severity code.",
+      "evidence": [
+        {
+          "excerpt": "# pre (predicted conflict): (1) time/sec (2) conflict pair ID (3) predicted time to LoS/sec \n# (4) min-separation ratio (5) positions at min sep",
+          "location": "Page 13, Conflict Alerts"
+        },
+        {
+          "excerpt": "The format for these three conflict alert record types is identical except for the record type keyword.",
+          "location": "Page 13, Conflict Alerts"
+        }
+      ],
+      "gap_or_conflict": "The requirement for a unique per-alert severity code in conflict alert records is unsupported."
+    },
+    {
+      "requirement_id": "TSAFEICD-DATA-027",
+      "classification": "PC",
+      "justification": "The document fully establishes support for flight deletion records (DEL) to indicate that an inactive flight can be dropped, but provides no capability or specification for an explicit audit confirmation message when a deletion is processed.",
+      "evidence": [
+        {
+          "excerpt": "Flight deletion is represented by the DEL record type, which triggers a call of the delFlight method of TSAFE. It is used to indicate that the flight is no longer active in the Center and can be dropped.",
+          "location": "Page 12, Flight Deletion"
+        }
+      ],
+      "gap_or_conflict": "The requirement to provide an explicit audit confirmation message when a deletion is processed remains unsupported."
+    },
+    {
+      "requirement_id": "TSAFEICD-C2-028",
+      "classification": "NC",
+      "justification": "The document explicitly states that TSAFE does not provide a graphical user interface, which directly contradicts the requirement.",
+      "evidence": [
+        {
+          "excerpt": "TSAFE itself does not provide a graphical user interface.",
+          "location": "Page 7, INTRODUCTION"
+        }
+      ],
+      "gap_or_conflict": "The requirement mandates that TSAFE shall provide a graphical user interface, whereas the document explicitly states that TSAFE does not provide a graphical user interface."
+    },
+    {
+      "requirement_id": "TSAFEICD-C2-029",
+      "classification": "NC",
+      "justification": "The document explicitly restricts the nominal bank angle in vector maneuver records to either 20 or 30 degrees, contradicting the requirement to allow any bank angle value between 0 and 45 degrees.",
+      "evidence": [
+        {
+          "excerpt": "Field 5 is the nominal bank angle in degrees. The bank angle can be either 20 or 30 deg, the former representing a standard turn and the latter representing an “expedited” turn.",
+          "location": "Page 15, Conflict Resolutions"
+        }
+      ],
+      "gap_or_conflict": "The requirement requires vector maneuver records to allow any bank angle value between 0 and 45 degrees, but the document restricts the bank angle to only 20 or 30 deg."
+    },
+    {
+      "requirement_id": "TSAFEICD-COMM-030",
+      "classification": "II",
+      "justification": "The document establishes that TSAFE can operate as a server over a standard TCP/IP socket, but contains no information regarding client authentication.",
+      "evidence": [
+        {
+          "excerpt": "TSAFE can operate as a server through a standard TCP/IP socket, or it can be used as a software library that is called directly.",
+          "location": "Page 7, INTRODUCTION"
+        }
+      ],
+      "gap_or_conflict": "The document contains no information about whether TSAFE authenticates socket clients before accepting input records."
+    },
+    {
+      "requirement_id": "TSAFEICD-SW-031",
+      "classification": "II",
+      "justification": "The document does not provide information regarding logging or persisting input and output records to an external audit log.",
+      "evidence": [],
+      "gap_or_conflict": "The document lacks information regarding persisting input and output records with timestamps to an external audit log."
+    },
+    {
+      "requirement_id": "TSAFEICD-DATA-115",
+      "classification": "II",
+      "justification": "The document describes socket-based input data records as ASCII lines but does not state any maximum record length or limit of 1024 ASCII characters.",
+      "evidence": [
+        {
+          "excerpt": "When TSAFE is operated as a server through a socket, the inputs are data records, each consisting of a line of standard ASCII text with data fields delimited by spaces.",
+          "location": "Page 7, INTRODUCTION"
+        }
+      ],
+      "gap_or_conflict": "The document lacks information regarding a maximum length constraint of 1024 ASCII characters for input records."
+    }
+  ]
+}

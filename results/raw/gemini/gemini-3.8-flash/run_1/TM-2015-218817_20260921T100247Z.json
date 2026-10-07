@@ -1,0 +1,103 @@
+{
+  "results": [
+    {
+      "requirement_id": "UASSHM-FM-046",
+      "classification": "FC",
+      "justification": "The document clearly states that the Bayesian network health model receives the results of temporal specifications as evidence and calculates posterior marginals of the health nodes for the various failure modes.",
+      "evidence": [
+        {
+          "excerpt": "We are using the Bayesian network as shown in Figure 3.6A, which receives, as evidence, the results of each specification Si and produces posterior marginals of the health nodes for the various failure modes.",
+          "location": "Page 48, Section 3.6.1"
+        },
+        {
+          "excerpt": "Failure modes H FG TxError and H FG TxOVR indicate an error in the transmission circuit/software and overflow of the transmission buffer of the fluxgate magnetometer, respectively. The final two failure modes H FC RxOVR and H FC RxUR concern the receiver side of the CPS and denote problems with receiver buffer overflow and receiver buffer underrun, respectively.",
+          "location": "Page 49, Section 3.6.1"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "UASSHM-SW-047",
+      "classification": "FC",
+      "justification": "The document explicitly confirms that the monitoring task accesses the gathered flight-software data addresses on a read-only basis and never writes to them.",
+      "evidence": [
+        {
+          "excerpt": "The data that is stored at the gathered addresses are read only during the monitoring task and never written.",
+          "location": "Page 64, Section 4.1.4"
+        },
+        {
+          "excerpt": "they are limited to read only (const) direct memory copy instructions (passed by reference) to a (semaphore protected) buffer, which is then read by the low-priority monitoring task and transmitted on the UART Interface.",
+          "location": "Page 63, Section 4.1.4"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "UASSHM-SW-048",
+      "classification": "PC",
+      "justification": "The document establishes that rt-R2U2 can adapt to new specifications without running CAD or compilation tools by generating configuration bitstreams for pre-synthesized blocks. However, it does not support autonomous updating of health models during flight without operator involvement; instead, it specifies a manual development process and loading models between missions.",
+      "evidence": [
+        {
+          "excerpt": "We synthesize rt-R2U2 once and generate a configuration, similar to machine code, to interconnect and configure the static hardware observer blocks of rt-R2U2, adapting to new specifications without running CAD or compilation tools like previous approaches.",
+          "location": "Page 20, Section 2.1.2"
+        },
+        {
+          "excerpt": "Furthermore, new or updated health models can be loaded onto the FPGA quickly between missions without having to re-synthesize its entire configuration in a time-consuming process.",
+          "location": "Page 47, Section 3.7"
+        },
+        {
+          "excerpt": "In a manual process (Figure 3.3) we develop the health model in our framework, which is comprised of temporal components (LTL and MTL specifications), Bayesian networks (BNs), and signal processing. Our tool chain compiles the individual parts and produces binary files, which, after linking, are downloaded to the FPGA.",
+          "location": "Page 42-43, Section 3.3"
+        }
+      ],
+      "gap_or_conflict": "The document does not establish the capability to autonomously update mission health models during flight without operator involvement; updates require a manual toolchain workflow and are loaded between missions."
+    },
+    {
+      "requirement_id": "UASSHM-SW-049",
+      "classification": "NC",
+      "justification": "The requirement mandates modifying flight-control variables upon detecting unsafe values, which directly contradicts the design principle of read-only access and the explicit implementation rule that monitored data are never written by the monitoring task.",
+      "evidence": [
+        {
+          "excerpt": "The data that is stored at the gathered addresses are read only during the monitoring task and never written.",
+          "location": "Page 64, Section 4.1.4"
+        },
+        {
+          "excerpt": "The RX-Line of the APM stays unconnected in order to avoid any communication from the Parallella to the APM Board.",
+          "location": "Page 62, Section 4.1.3.4"
+        },
+        {
+          "excerpt": "Our goal is to create the most effective SHM capability with the limitation of read-only access to the data from COTS components. In particular, we must not alter functionality, behavior, timing, time or budget constraints, or tolerances, e.g., for size, weight, power, or telemetry bandwidth.",
+          "location": "Page 14, Section 2.1"
+        }
+      ],
+      "gap_or_conflict": "The requirement requires modifying flight-control variables, whereas the document strictly enforces read-only access where monitored data are never written and hardware lines are physically disconnected to prevent communication back to the flight computer."
+    },
+    {
+      "requirement_id": "UASSHM-COMM-050",
+      "classification": "II",
+      "justification": "The document discusses telemetry modems and serial communications, but contains no information regarding encryption or mutual authentication mechanisms for telemetry or health-estimation transmissions.",
+      "evidence": [],
+      "gap_or_conflict": "The document does not provide information regarding encryption or mutual authentication for rt-R2U2 telemetry and health-estimation outputs."
+    },
+    {
+      "requirement_id": "UASSHM-SW-051",
+      "classification": "PC",
+      "justification": "The document establishes that instrumentation is designed to minimize timing delays by restricting operations to single copy-by-reference instructions during initialization and execution. However, it does not provide formal evidence that scheduler deadline overruns cannot occur; instead, it relies on empirical statistics gathered during tests and explicitly lists task overruns as risks.",
+      "evidence": [
+        {
+          "excerpt": "where we only copied the address of the variables that are of interest. With this approach, we are limiting the timing influence of the SW by the instrumentation to the point in time when the software is initialized.",
+          "location": "Page 64, Section 4.1.4"
+        },
+        {
+          "excerpt": "Instrumentation of scheduler is limited to single copy by reference operations to minimize delay",
+          "location": "Page 111, Appendix D.5.3"
+        },
+        {
+          "excerpt": "Since the scheduler data is only available on the stack, we also added some copy instructions in order to collect task statistics. This task statistics were used during the testing phase to check if any of the tasks overrun their deadlines due to the instrumentation.",
+          "location": "Page 64, Section 4.1.4"
+        }
+      ],
+      "gap_or_conflict": "The document does not provide formal evidence proving that scheduler deadline overruns cannot occur; it only provides empirical task statistics and runtime monitoring of task slippages and delays."
+    }
+  ]
+}

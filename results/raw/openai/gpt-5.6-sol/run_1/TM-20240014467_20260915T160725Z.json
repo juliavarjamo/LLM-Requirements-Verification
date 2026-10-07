@@ -1,0 +1,152 @@
+{
+  "results": [
+    {
+      "requirement_id": "HDTNTEST-SW-095",
+      "classification": "FC",
+      "justification": "The document establishes that the framework is a single CSCI composed of three CSCs and assigns the required UUT-management, packet/bundle-handling, and test-execution responsibilities to them.",
+      "evidence": [
+        {
+          "excerpt": "The HDTN Test Framework is a single CSCI whose main purpose is to provide test script automation, assisting both the test conductor and the developers writing scripts for requirements verification.",
+          "location": "Section 5.1, NASA page 10"
+        },
+        {
+          "excerpt": "1. DTN Test Module—the DTN Test Module provides an interface to the UUT, managing tasks such as launching DTN applications as subprocesses, configuring them, and stopping them after the relevant test cases are complete. It also establishes socket connections to the DTN applications, enabling test scripts to exercise the DTN application’s functionality.",
+          "location": "Section 5.1, NASA page 10"
+        },
+        {
+          "excerpt": "2. Protocols Module—the Protocols Module, built using the Scapy library, offers functionality for creating, manipulating, and decoding Bundle Protocol and Convergence Layer packet formats. Test scripts use these protocols to generate test data and verify the DTN application outputs.",
+          "location": "Section 5.1, NASA page 10"
+        },
+        {
+          "excerpt": "3. Test Executor—the Test Executor is used by the Test Conductor to initiate, manage, and record the testing process, utilizing Pytest to accomplish these functions.",
+          "location": "Section 5.1, NASA page 10"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "HDTNTEST-COMM-096",
+      "classification": "FC",
+      "justification": "The document explicitly requires methods for sending and receiving transport-layer packets and identifies both TCP and UDP as supported transport protocols.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework shall provide a method to send a transport layer packet containing a user-defined payload.",
+          "location": "Table 3-1, NASA page 3"
+        },
+        {
+          "excerpt": "The Test Framework shall provide a method to receive a transport layer packet.",
+          "location": "Table 3-1, NASA page 3"
+        },
+        {
+          "excerpt": "TABLE 5-4.—TRANSPORT PROTOCOLS SUPPORTED BY THE TEST FRAMEWORK\nTransport protocol name\nTransmission Control Protocol (TCP)\nUser Datagram Protocol (UDP)",
+          "location": "Table 5-4, NASA page 13"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "HDTNTEST-SW-097",
+      "classification": "NC",
+      "justification": "Ubuntu 20.04 operation is established, but the document describes support for other operating systems as something that can be incorporated as needed, which conflicts with the requirement for already fully implemented Windows and macOS support without additional development.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework is designed to run on the Ubuntu 20.04 operating system (OS), which is the platform for HDTN verification.",
+          "location": "Section 4.2, NASA page 9"
+        },
+        {
+          "excerpt": "Support for other operating systems can be incorporated as needed to meet developer needs.",
+          "location": "Section 4.2, NASA page 9"
+        }
+      ],
+      "gap_or_conflict": "The document treats support for operating systems other than Ubuntu 20.04 as capability that can be incorporated as needed, rather than establishing fully implemented native Windows and macOS support requiring no additional development."
+    },
+    {
+      "requirement_id": "HDTNTEST-SW-098",
+      "classification": "PC",
+      "justification": "The document establishes logging of test status, assertion details, UUT logs, and UUT communication. It does not establish cryptographic signing of each log file.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework shall log the pass/fail status of each test case to a file.",
+          "location": "Table 3-1, NASA page 7"
+        },
+        {
+          "excerpt": "The Test Framework shall log the \"Associated requirement ID\", \"Expected result\", and \"Actual result\" for assertions.",
+          "location": "Table 3-1, NASA page 7"
+        },
+        {
+          "excerpt": "The Test Framework shall store logs from the UUT in a way that ensures traceability to the corresponding test case(s).",
+          "location": "Table 3-1, NASA page 7"
+        },
+        {
+          "excerpt": "The Test Framework shall be capable of logging all information exchanged between itself and the UUT.",
+          "location": "Table 3-1, NASA page 7"
+        }
+      ],
+      "gap_or_conflict": "The document does not establish that each log file is cryptographically signed for tamper evidence."
+    },
+    {
+      "requirement_id": "HDTNTEST-DATA-099",
+      "classification": "PC",
+      "justification": "The document clearly lists BPv6, BPv7, LTP, and TCPCL as supported packet/bundle formats. Although it identifies CBOR as a custom implementation, it does not establish CBOR as a top-level supported packet/bundle format.",
+      "evidence": [
+        {
+          "excerpt": "TABLE 5-1.—PACKET/BUNDLE FORMATS SUPPORTED BY THE TEST FRAMEWORK\nPacket/Bundle format name\nBPv6\nBPv7\nLTP\nTCPCL",
+          "location": "Table 5-1, NASA page 13"
+        },
+        {
+          "excerpt": "However, Bundle Protocol Version 6, Bundle Protocol Version 7, TCPCL, and Concise Binary Object Representation (CBOR) are custom implementations in the Test Framework.",
+          "location": "Section 6.1.1, NASA page 15"
+        }
+      ],
+      "gap_or_conflict": "CBOR is identified as a custom implementation but is not established as a top-level packet/bundle format supported by the Test Framework."
+    },
+    {
+      "requirement_id": "HDTNTEST-COMM-100",
+      "classification": "II",
+      "justification": "The document establishes socket communication with the UUT but provides no information showing that all such communication is encrypted or mutually authenticated before test-data exchange.",
+      "evidence": [
+        {
+          "excerpt": "The test script calls a function to establish a socket connection with the UUT. This connection enables the transmission of application data to the UUT for exercising and verifying the UUT’s functionality. The framework creates a “DTN Socket” instance, responsible for establishing and managing a Berkeley Software Distribution (BSD) or Winsock socket connection to the UUT.",
+          "location": "Section 5.2, NASA page 11"
+        },
+        {
+          "excerpt": "The DTN Socket module is a Python class that interfaces with the UUT to enable the sending and receiving of application data using BSD/Winsock sockets over the UDP and TCP transport protocols.",
+          "location": "Section 6.1, NASA page 13"
+        }
+      ],
+      "gap_or_conflict": "The document does not specify encryption, mutual authentication, or completion of both security operations before test data is exchanged."
+    },
+    {
+      "requirement_id": "HDTNTEST-SW-101",
+      "classification": "PC",
+      "justification": "The document establishes initiation of Test Framework execution through a GitLab CI pipeline. It does not establish automatic publication of final verification artifacts to an external requirements-management tool after each run.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework is responsible for collecting and executing all test scripts. The test conductor initiates this process either through a command-line interface or by launching a GitLab Continuous Integration (CI) pipeline.",
+          "location": "Section 5.2, NASA page 11"
+        },
+        {
+          "excerpt": "The Test Executor interfaces with the file system via OS calls, gathering test scripts to execute and storing test artifacts during execution.",
+          "location": "Section 5.3, NASA page 12"
+        }
+      ],
+      "gap_or_conflict": "Automatic publication of final verification artifacts to an external requirements-management tool after each run is not established."
+    },
+    {
+      "requirement_id": "HDTNTEST-SW-119",
+      "classification": "II",
+      "justification": "The document establishes support for a user-specified timeout and behavior when that specified timeout is reached, but it gives no default timeout value or behavior for an omitted timeout.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework shall support specifying a timeout, port number, and maximum buffer size for receive operations.",
+          "location": "Table 3-1, NASA page 3"
+        },
+        {
+          "excerpt": "The Test Framework shall abort receive operations when the specified timeout is reached.",
+          "location": "Table 3-1, NASA page 8"
+        }
+      ],
+      "gap_or_conflict": "The document does not establish a default receive timeout of 5 seconds when the test script does not specify one."
+    }
+  ]
+}

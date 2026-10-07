@@ -1,0 +1,116 @@
+{
+  "results": [
+    {
+      "requirement_id": "SSP52050-COMM-001",
+      "classification": "II",
+      "justification": "The document establishes that CCSDS Version 1 Space Packet format is available on LRDL, MRDL, and HRDL when data is processed by ISS systems, but it does not require payloads to use that format in every such case.",
+      "evidence": [
+        {
+          "excerpt": "This section applies to PL data transmissions where the data will be processed by ISS systems (PL MDM, Payload Ethernet Hub Gateway, etc.). Two path service protocols as defined by the Consultative Committee for Space Data Systems (CCSDS) are available for transmitting data.",
+          "location": "Page 29, Section 3.1.2"
+        },
+        {
+          "excerpt": "A. CCSDS Version 1 Space Packet format (LRDL, MRDL, HRDL)\nB. CCSDS Version 8 Internet Protocol Encapsulation Packet format (MRDL only)",
+          "location": "Page 29, Section 3.1.2"
+        }
+      ],
+      "gap_or_conflict": "The mandatory use of CCSDS Version 1 for all applicable payload transmissions is not established; the document only states that it is available."
+    },
+    {
+      "requirement_id": "SSP52050-DATA-002",
+      "classification": "FC",
+      "justification": "The document explicitly requires all CCSDS packets downlinked through the Ku-Band return link to contain an even number of octets and expressly includes LRDL, MRDL, and HRDL.",
+      "evidence": [
+        {
+          "excerpt": "All CCSDS packets downlinked via the Ku-Band return link shall {3.1.3.1-A} contain an even number of octets. This includes LRDL, MRDL and HRDL.",
+          "location": "Page 30, Section 3.1.3.1"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "SSP52050-COMM-003",
+      "classification": "NC",
+      "justification": "The document makes key and certificate obligations conditional on the encrypted protocol used: SSH users provide SSHv2 keys, while SSL users provide X.509 certificates. It does not require every KuIP user always to provide both.",
+      "evidence": [
+        {
+          "excerpt": "If the payload uses any encrypted protocols listed in Table 3.3.7-1 Ku-band IP Services Protocol Assignments, the following requirements are imposed:",
+          "location": "Page 89, Section 3.3.7.1"
+        },
+        {
+          "excerpt": "Payloads using SSH shall {3.3.7.1-A} provide SSHv2 keys to the HOSC Key Management System",
+          "location": "Page 89, Section 3.3.7.1"
+        },
+        {
+          "excerpt": "Payloads using SSL shall {3.3.7.1-B} provide X.509 certificates to the HOSC Key Management System",
+          "location": "Page 89, Section 3.3.7.1"
+        }
+      ],
+      "gap_or_conflict": "The requirement's unconditional obligation for all KuIP payloads to provide both credential types conflicts with the document's protocol-dependent conditions."
+    },
+    {
+      "requirement_id": "SSP52050-COMM-004",
+      "classification": "II",
+      "justification": "The document identifies CCSDS Packet Protocol and Bitstream Protocol as the two HRDL downlink protocols, but does not establish that an HRDL station must support or operate both simultaneously.",
+      "evidence": [
+        {
+          "excerpt": "HRDL stations which require a high rate telemetry downlink interface through the USOS Ku-Band system shall {3.4.2.4-A} operate under the downlink protocols. Downlink protocols consist of two rigidly defined protocols: CCSDS Packet Protocol and a Bitstream protocol.",
+          "location": "Page 98, Section 3.4.2.4"
+        }
+      ],
+      "gap_or_conflict": "Simultaneous support for both CCSDS Packet Protocol and Bitstream Protocol by each applicable HRDL station is not established."
+    },
+    {
+      "requirement_id": "SSP52050-COMM-005",
+      "classification": "NC",
+      "justification": "The document expressly limits CCSDS Version 8 Internet Protocol Encapsulation Packet format to MRDL, contradicting availability over LRDL and HRDL.",
+      "evidence": [
+        {
+          "excerpt": "B. CCSDS Version 8 Internet Protocol Encapsulation Packet format (MRDL only)",
+          "location": "Page 29, Section 3.1.2"
+        }
+      ],
+      "gap_or_conflict": "The document specifies MRDL only, whereas the requirement demands availability over LRDL, MRDL, and HRDL."
+    },
+    {
+      "requirement_id": "SSP52050-COMM-006",
+      "classification": "NC",
+      "justification": "The document prohibits KuIP payloads from using port numbers at or below 1023 except for specifically listed ports, directly conflicting with the general requirement to use such port numbers.",
+      "evidence": [
+        {
+          "excerpt": "Payloads utilizing KuIP Services shall {3.3.7-C} be prohibited from using port numbers less than or equal to 1023, except for those specific ports listed in Table 3.3.7-1, Ku-band IP Services Protocol Assignments.",
+          "location": "Page 84, Section 3.3.7"
+        }
+      ],
+      "gap_or_conflict": "The required use of ports less than or equal to 1023 is explicitly prohibited except for identified protocol-specific exceptions."
+    },
+    {
+      "requirement_id": "SSP52050-COMM-007",
+      "classification": "NC",
+      "justification": "The document sets the maximum HRDL data rate using 4B/5B encoding at 100 Mbps, not 300 Mbps.",
+      "evidence": [
+        {
+          "excerpt": "With this 4B/5B encoding, the maximum data rate is 100 Mbps.",
+          "location": "Page 94, Section 3.4.1"
+        },
+        {
+          "excerpt": "HRDL stations shall {3.4.2.2-A} provide the capability to transmit and/or receive data at a maximum rate of 100 Mbps using the 4B/5B encoded scheme as defined in Section 3.4.1.1.",
+          "location": "Page 98, Section 3.4.2.2"
+        }
+      ],
+      "gap_or_conflict": "The specified maximum is 100 Mbps, which is incompatible with the required 300 Mbps maximum."
+    },
+    {
+      "requirement_id": "SSP52050-COMM-008",
+      "classification": "NC",
+      "justification": "For MRDL traffic destined for the IP gateway, the document requires an IPv4 datagram structure rather than IPv6, contradicting IPv6 support for all payload network traffic.",
+      "evidence": [
+        {
+          "excerpt": "Payload packets destined for the IP gateway must conform with an Internet Protocol Version 4 (IPv4) datagram structure as previously illustrated in Figure 3.1.4-1, Internet Protocol Version 4 Datagram Structure.",
+          "location": "Page 81, Section 3.3.5.2"
+        }
+      ],
+      "gap_or_conflict": "MRDL packets destined for the IP gateway are required to use IPv4, which is incompatible with the requirement for IPv6 addressing support across all payload network traffic."
+    }
+  ]
+}

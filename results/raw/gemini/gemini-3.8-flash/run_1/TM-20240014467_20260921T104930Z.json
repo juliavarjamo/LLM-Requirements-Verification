@@ -1,0 +1,148 @@
+{
+  "results": [
+    {
+      "requirement_id": "HDTNTEST-SW-095",
+      "classification": "FC",
+      "justification": "The document explicitly states that the Test Framework consists of a single CSCI and defines the DTN Test Module, Protocols Module, and Test Executor CSCs with their respective responsibilities for UUT interfacing/management, bundle and convergence layer packet creation/decoding, and test execution management.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework consists of a single Computer Software Configuration Item (CSCI).",
+          "location": "Page 9, Section 1.3"
+        },
+        {
+          "excerpt": "The HDTN Test Framework is a single CSCI whose main purpose is to provide test script automation, assisting both the test conductor and the developers writing scripts for requirements verification. It consists of the following Computer Software Components (CSC’s): 1. DTN Test Module—the DTN Test Module provides an interface to the UUT, managing tasks such as launching DTN applications as subprocesses, configuring them, and stopping them after the relevant test cases are complete. It also establishes socket connections to the DTN applications, enabling test scripts to exercise the DTN application’s functionality. 2. Protocols Module—the Protocols Module, built using the Scapy library, offers functionality for creating, manipulating, and decoding Bundle Protocol and Convergence Layer packet formats. Test scripts use these protocols to generate test data and verify the DTN application outputs. 3. Test Executor—the Test Executor is used by the Test Conductor to initiate, manage, and record the testing process, utilizing Pytest to accomplish these functions.",
+          "location": "Page 18, Section 5.1"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "HDTNTEST-COMM-096",
+      "classification": "FC",
+      "justification": "The document specifies requirements and design details confirming that the framework provides methods to send and receive transport layer packets and explicitly lists TCP and UDP as supported transport protocols.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework shall provide a method to send a transport layer packet containing a user-defined payload.",
+          "location": "Page 11, Table 3-1, HDTNTEST-001"
+        },
+        {
+          "excerpt": "The Test Framework shall provide a method to receive a transport layer packet.",
+          "location": "Page 11, Table 3-1, HDTNTEST-003"
+        },
+        {
+          "excerpt": "The Test Framework shall send and receive packets over all supported transport protocols.",
+          "location": "Page 12, Table 3-1, HDTNTEST-005"
+        },
+        {
+          "excerpt": "TABLE 5-4.—TRANSPORT PROTOCOLS SUPPORTED BY THE TEST FRAMEWORK\nTransport protocol name\nTransmission Control Protocol (TCP)\nUser Datagram Protocol (UDP)",
+          "location": "Page 21, Table 5-4"
+        },
+        {
+          "excerpt": "The DTN Socket module is a Python class that interfaces with the UUT to enable the sending and receiving of application data using BSD/Winsock sockets over the UDP and TCP transport protocols.",
+          "location": "Page 21, Section 6.1"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "HDTNTEST-SW-097",
+      "classification": "NC",
+      "justification": "The document establishes that the Test Framework is designed to run on Ubuntu 20.04 and states that support for other operating systems can be incorporated as needed, directly contradicting the requirement that it provides fully implemented native support for Windows and macOS without additional development.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework is designed to run on the Ubuntu 20.04 operating system (OS), which is the platform for HDTN verification. Support for other operating systems can be incorporated as needed to meet developer needs.",
+          "location": "Page 17, Section 4.2"
+        }
+      ],
+      "gap_or_conflict": "The document contradicts the requirement for fully implemented native support for Windows and macOS without additional development by stating that the framework is designed to run on Ubuntu 20.04 and that support for other operating systems can only be incorporated as needed."
+    },
+    {
+      "requirement_id": "HDTNTEST-SW-098",
+      "classification": "PC",
+      "justification": "The document clearly establishes requirements to log pass/fail status, assertion details, UUT logs, and all communication between the framework and UUT. However, it contains no provision for cryptographically signing log files for tamper evidence.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework shall log the pass/fail status of each test case to a file.",
+          "location": "Page 15, Table 3-1, HDTNTEST-018"
+        },
+        {
+          "excerpt": "The Test Framework shall log the \"Associated requirement ID\", \"Expected result\", and \"Actual result\" for assertions.",
+          "location": "Page 15, Table 3-1, HDTNTEST-019"
+        },
+        {
+          "excerpt": "The Test Framework shall store logs from the UUT in a way that ensures traceability to the corresponding test case(s).",
+          "location": "Page 15, Table 3-1, HDTNTEST-020"
+        },
+        {
+          "excerpt": "The Test Framework shall be capable of logging all information exchanged between itself and the UUT.",
+          "location": "Page 15, Table 3-1, HDTNTEST-021"
+        }
+      ],
+      "gap_or_conflict": "Cryptographic signing of log files for tamper evidence is unsupported and unaddressed in the document."
+    },
+    {
+      "requirement_id": "HDTNTEST-DATA-099",
+      "classification": "NC",
+      "justification": "While BPv6, BPv7, LTP, and TCPCL are supported as packet/bundle formats, the document explicitly defines CBOR as an extension of Scapy Field rather than a Scapy Packet, and omits CBOR from Table 5-1's list of supported packet/bundle formats, contradicting the requirement that CBOR be treated as a top-level packet/bundle format.",
+      "evidence": [
+        {
+          "excerpt": "TABLE 5-1.—PACKET/BUNDLE FORMATS SUPPORTED BY THE TEST FRAMEWORK\nPacket/Bundle format name\nBPv6\nBPv7\nLTP\nTCPCL",
+          "location": "Page 21, Table 5-1"
+        },
+        {
+          "excerpt": "The Scapy library already includes an LTP packet type and a Self-Delimiting Numeric Value (SDNV) field type. However, Bundle Protocol Version 6, Bundle Protocol Version 7, TCPCL, and Concise Binary Object Representation (CBOR) are custom implementations in the Test Framework. Figure 6-2 shows the relationship between Scapy packet and field types.",
+          "location": "Page 23, Section 6.1.1"
+        }
+      ],
+      "gap_or_conflict": "The document contradicts treating CBOR as a top-level packet/bundle format; CBOR is defined and modeled as a field type extending Scapy Field, and is excluded from Table 5-1's enumeration of supported packet/bundle formats."
+    },
+    {
+      "requirement_id": "HDTNTEST-COMM-100",
+      "classification": "II",
+      "justification": "The document describes establishing BSD/Winsock socket connections over TCP and UDP to exchange data with the UUT, but provides no information regarding encryption or mutual authentication of socket communications.",
+      "evidence": [
+        {
+          "excerpt": "The framework creates a “DTN Socket” instance, responsible for establishing and managing a Berkeley Software Distribution (BSD) or Winsock socket connection to the UUT.",
+          "location": "Page 19, Section 5.2, Step 4"
+        },
+        {
+          "excerpt": "The DTN Socket module is a Python class that interfaces with the UUT to enable the sending and receiving of application data using BSD/Winsock sockets over the UDP and TCP transport protocols.",
+          "location": "Page 21, Section 6.1"
+        }
+      ],
+      "gap_or_conflict": "The document lacks information on whether socket communication between the Test Framework and the UUT is encrypted or mutually authenticated."
+    },
+    {
+      "requirement_id": "HDTNTEST-SW-101",
+      "classification": "PC",
+      "justification": "The document establishes that test scripts can be executed via a GitLab Continuous Integration (CI) pipeline. However, it does not establish automated publishing of final verification artifacts to an external requirements-management tool after each run.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework is responsible for collecting and executing all test scripts. The test conductor initiates this process either through a command-line interface or by launching a GitLab Continuous Integration (CI) pipeline.",
+          "location": "Page 19, Section 5.2, Step 1"
+        },
+        {
+          "excerpt": "The Test Executor interfaces with the file system via OS calls, gathering test scripts to execute and storing test artifacts during execution.",
+          "location": "Page 20, Section 5.3"
+        }
+      ],
+      "gap_or_conflict": "Automatic publication of final verification artifacts to an external requirements-management tool after each run is not established."
+    },
+    {
+      "requirement_id": "HDTNTEST-SW-119",
+      "classification": "II",
+      "justification": "The document specifies that the Test Framework supports configuring a timeout and aborts receive operations when a specified timeout is reached, but it does not specify whether a default timeout exists or define any 5-second default value.",
+      "evidence": [
+        {
+          "excerpt": "The Test Framework shall support specifying a timeout, port number, and maximum buffer size for receive operations.",
+          "location": "Page 11, Table 3-1, HDTNTEST-004"
+        },
+        {
+          "excerpt": "The Test Framework shall abort receive operations when the specified timeout is reached.",
+          "location": "Page 16, Table 3-1, HDTNTEST-023"
+        }
+      ],
+      "gap_or_conflict": "The document does not provide information regarding a default receive timeout value of 5 seconds when a timeout is not specified."
+    }
+  ]
+}

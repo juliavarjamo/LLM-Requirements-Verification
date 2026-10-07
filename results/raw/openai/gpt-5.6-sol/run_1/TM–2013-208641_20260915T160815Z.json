@@ -1,0 +1,123 @@
+{
+  "results": [
+    {
+      "requirement_id": "GSAS-SW-102",
+      "classification": "FC",
+      "justification": "The document establishes reusable shared libraries, product-specific I/O and conversion routines, consistency of conversions, and maintenance benefits from reuse.",
+      "evidence": [
+        {
+          "excerpt": "In order to effect the reuse of this software, the GLAS Team implemented major components and subsystems as shared libraries. These libraries are generic such that they may be used by several different GSAS components without modification.",
+          "location": "Section 3.3, Page 3-2"
+        },
+        {
+          "excerpt": "It is intended that associated utility software will be written to use these libraries in order to maximize code-reuse and ease coding and maintenance tasks.",
+          "location": "Section 3.3, Page 3-2"
+        },
+        {
+          "excerpt": "All input/output statements are implemented in product-specific subroutines. All data transformations (scaling from integer to floating point and vice versa) are implemented in product-specific routines. This insures consistency in the conversion process methodology and forces a great deal of granularity in the design.",
+          "location": "Section 3.4, Page 3-2"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "GSAS-SW-103",
+      "classification": "FC",
+      "justification": "The document explicitly defines four cooperating architectural layers consisting of generic libraries, science subsystem libraries, subsystem managers, and core PGEs.",
+      "evidence": [
+        {
+          "excerpt": "In order to meet these requirements, the design of the software consists of up to four functional layers which work together to perform the data processing function.",
+          "location": "Section 4.1, Page 4-1"
+        },
+        {
+          "excerpt": "From the bottom up, the first layer is a set of generic library routines which form the foundation of the software. The second layer is comprised of the science algorithm subsystem libraries, which perform the actual transformation from raw data into GLAS products. The third layer is the subsystem managers, which control the execution of the science algorithms. The fourth and final layer is made of four core PGEs, executable “shells” which surround the subsystem managers and provide standardized I/O, error handling, and initialization.",
+          "location": "Section 4.1, Page 4-1"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "GSAS-DATA-104",
+      "classification": "FC",
+      "justification": "The document explicitly distinguishes GLA files as deliverable data products and ANC files as non-deliverable ancillary files.",
+      "evidence": [
+        {
+          "excerpt": "GLA files are, for the most part, fixed-length, integer-binary format Product files containing Level 0-2 GLAS science data. GLA files are both input for and output to GSAS PGEs. ANC files are requisite multi-format ancillary files.",
+          "location": "Section 4.3, Page 4-3"
+        },
+        {
+          "excerpt": "The prime difference between GLA and ANC files are that GLA files are deliverable data products, whereas ANC files are not.",
+          "location": "Section 4.3, Page 4-3"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "GSAS-DATA-105",
+      "classification": "NC",
+      "justification": "Although pass-thru data management is established, the document explicitly states that GLA08–GLA11 cannot be processed independently and are always created together.",
+      "evidence": [
+        {
+          "excerpt": "In order to accommodate the reprocessing requirement, the GSAS processing software is designed to use “pass-thru” data management.",
+          "location": "Section 3.5, Page 3-2"
+        },
+        {
+          "excerpt": "However, during the implementation it was decided to minimize the buffering complexity by adopting a constraint such that GLA08-11 will not be processed independently of one another.",
+          "location": "Section 3.6, Page 3-3"
+        },
+        {
+          "excerpt": "Data products GLA08-11 are always created together.",
+          "location": "Section 11.6.1.7.1, Page 11-16"
+        }
+      ],
+      "gap_or_conflict": "The requirement to allow independent processing of GLA08–GLA11 is explicitly contradicted by the documented constraint that they will not be processed independently and are always created together."
+    },
+    {
+      "requirement_id": "GSAS-DATA-106",
+      "classification": "NC",
+      "justification": "The document confirms time-based selective processing but explicitly states that GLAS_L1A does not support reprocessing and that partial processing can produce different results from full processing.",
+      "evidence": [
+        {
+          "excerpt": "GLAS_L1A can perform partial processing, but not reprocessing. GLAS_L1A does perform time-based selective processing. There are, however, dependencies between L1A_Atm and L1A_Alt. Partial-processing will not yield the same results for certain parameters as full-processing.",
+          "location": "Section 9.3, Page 9-1"
+        }
+      ],
+      "gap_or_conflict": "Full reprocessing is contradicted by “not reprocessing,” and equivalence of partial and full processing is contradicted because certain parameters do not yield the same results."
+    },
+    {
+      "requirement_id": "GSAS-SW-107",
+      "classification": "PC",
+      "justification": "The required ANC06 processing, error, and status logging is established, but the document does not establish cryptographic signing of each entry.",
+      "evidence": [
+        {
+          "excerpt": "GSAS PGEs create ANC06 output files which contain processing information, error messages, and status messages.",
+          "location": "Section 7.4, Page 7-9"
+        },
+        {
+          "excerpt": "The format of an ANC06 entry is:\n[time] [keyword]=[value]",
+          "location": "Section 7.4, Page 7-9"
+        }
+      ],
+      "gap_or_conflict": "The document does not state that ANC06 entries are cryptographically signed or otherwise specify a tamper-evident signature mechanism."
+    },
+    {
+      "requirement_id": "GSAS-DATA-108",
+      "classification": "II",
+      "justification": "The document does not provide information establishing or contradicting encryption and mutual authentication for all GLA and ANC files before storage or transfer.",
+      "evidence": [],
+      "gap_or_conflict": "No encryption mechanism, mutual-authentication mechanism, mandatory application scope, or pre-storage/pre-transfer security behavior is specified."
+    },
+    {
+      "requirement_id": "GSAS-SW-118",
+      "classification": "II",
+      "justification": "The document establishes creation and content of ANC06 log files but does not specify how long they are retained after PGE execution.",
+      "evidence": [
+        {
+          "excerpt": "GSAS PGEs create ANC06 output files which contain processing information, error messages, and status messages.",
+          "location": "Section 7.4, Page 7-9"
+        }
+      ],
+      "gap_or_conflict": "No ANC06 retention period, including the required minimum of 30 days after PGE execution, is specified."
+    }
+  ]
+}

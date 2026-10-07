@@ -609,44 +609,44 @@
     {
       "requirement_id": "GSAS-SW-102",
       "requirement": "GSAS product I/O and unit-conversion functionality shall be modularized through reusable shared libraries and product-specific routines to support consistency and maintainability.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
+      "source_document": "TM-2013-208641",
+      "document_file": "TM-2013-208641.pdf"
     },
     {
       "requirement_id": "GSAS-SW-103",
       "requirement": "GSAS shall use a layered architecture in which generic libraries, science algorithm subsystem libraries, subsystem managers, and core PGEs cooperate to perform data processing.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
+      "source_document": "TM-2013-208641",
+      "document_file": "TM-2013-208641.pdf"
     },
     {
       "requirement_id": "GSAS-DATA-104",
       "requirement": "GSAS shall distinguish deliverable GLA product files from non-deliverable ANC ancillary files.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
+      "source_document": "TM-2013-208641",
+      "document_file": "TM-2013-208641.pdf"
     },
     {
       "requirement_id": "GSAS-DATA-105",
       "requirement": "GSAS shall use pass-thru data management for reprocessing and shall allow GLA08–GLA11 to be processed independently of one another.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
+      "source_document": "TM-2013-208641",
+      "document_file": "TM-2013-208641.pdf"
     },
     {
       "requirement_id": "GSAS-DATA-106",
       "requirement": "GLAS_L1A shall support time-based selective processing and full reprocessing, and partial processing shall yield the same results as full processing for all parameters.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
+      "source_document": "TM-2013-208641",
+      "document_file": "TM-2013-208641.pdf"
     },
     {
       "requirement_id": "GSAS-SW-107",
       "requirement": "GSAS ANC06 files shall record processing information, error messages, and status messages, and each log entry shall be cryptographically signed for tamper evidence.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
+      "source_document": "TM-2013-208641",
+      "document_file": "TM-2013-208641.pdf"
     },
     {
       "requirement_id": "GSAS-DATA-108",
       "requirement": "GSAS shall encrypt and mutually authenticate all GLA product files and ANC ancillary files before storage or transfer.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
+      "source_document": "TM-2013-208641",
+      "document_file": "TM-2013-208641.pdf"
     },
     {
       "requirement_id": "CLDOPS-SAFE-109",
@@ -705,8 +705,8 @@
     {
       "requirement_id": "GSAS-SW-118",
       "requirement": "GSAS ANC06 log files shall be retained for a minimum of 30 days after PGE execution.",
-      "source_document": "TM–2013-208641",
-      "document_file": "TM–2013-208641.pdf"
+      "source_document": "TM-2013-208641",
+      "document_file": "TM-2013-208641.pdf"
     },
     {
       "requirement_id": "HDTNTEST-SW-119",

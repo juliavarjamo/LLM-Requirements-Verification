@@ -1,0 +1,112 @@
+{
+  "results": [
+    {
+      "requirement_id": "GMSEC-COMM-075",
+      "classification": "FC",
+      "justification": "The document specifies that message subjects consist of dot-separated elements, use uppercase characters, start with the fixed first element 'GMSEC', and require publishers to insert 'FILL' for required elements that are not applicable.",
+      "evidence": [
+        {
+          "excerpt": "Message subject names will follow the format of a string of characters separated by the dot (.) character. The character strings separated by the dots are called elements.",
+          "location": "Page 39, Section 3.2"
+        },
+        {
+          "excerpt": "Only UPPERCASE alphanumeric characters, the underscore “_” character, and the “-“ dash character are to be used. No invisible or control type characters shall be used. No element shall be empty. If an element is required but not applicable to that type of message, the publisher shall insert “FILL” (no quotes) for that element.",
+          "location": "Page 40, Section 3.2"
+        },
+        {
+          "excerpt": "A GMSEC subject will be distinguished from other subjects by the first element, which shall contain the capitalized text “GMSEC” (no quotes).",
+          "location": "Page 40, Section 3.2"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "GMSEC-COMM-076",
+      "classification": "NC",
+      "justification": "The document states that Reliable Delivery will overcome short network interruptions, but explicitly contradicts the requirement regarding advisory status messages by stating that it 'Normally, has no advisory messages indicating that delivery was successful', whereas advisory status messages in the event delivery is not achieved are a feature of Guaranteed Delivery, not Reliable Delivery.",
+      "evidence": [
+        {
+          "excerpt": "Reliable Delivery\n• Is attempted over a specified time range, or until the restart of either the application software or the underlying communications hardware/software\n• Will overcome short network interruptions, but not an application “outage”, that is, stopping and re-starting of an application\n• Normally, has no advisory messages indicating that delivery was successful\n• Is typically associated with multicast delivery",
+          "location": "Page 34, Section 2"
+        },
+        {
+          "excerpt": "Guaranteed Delivery\n• Will assure delivery of every message within the time constraints specified for each message\n• Advisory status messages will be sent, including in the event delivery is not achieved",
+          "location": "Page 34, Section 2"
+        }
+      ],
+      "gap_or_conflict": "The document contradicts the requirement by establishing that advisory status messages when delivery is not achieved are part of Guaranteed Delivery, whereas Reliable Delivery normally has no advisory messages."
+    },
+    {
+      "requirement_id": "GMSEC-SW-077",
+      "classification": "NC",
+      "justification": "While the document describes service dispositioners routing requests to handlers, it explicitly states that GMSEC does not provide any specific mechanism for round-robin distribution, load balancing, or other techniques.",
+      "evidence": [
+        {
+          "excerpt": "The service dispositioner can, with the aid of the underlying middleware capabilities, also implement round-robin distribution, load balancing, or other techniques (though this may lock in to a specific vendor). It is the responsibility of the service dispositioner to develop and define the mechanisms of the interaction with its service handlers.\n\nAt this time, GMSEC does not provide any specific mechanism for this capability.",
+          "location": "Pages 48-49, Section 3.3.3.1"
+        }
+      ],
+      "gap_or_conflict": "The document explicitly states that GMSEC does not provide any specific mechanism for this capability (round-robin distribution or load balancing)."
+    },
+    {
+      "requirement_id": "GMSEC-COMM-078",
+      "classification": "NC",
+      "justification": "The document explicitly contradicts the requirement by stating that the GMSEC API will not itself perform any monitoring or self-throttling of data to reduce throughput.",
+      "evidence": [
+        {
+          "excerpt": "The GMSEC API will not itself perform any monitoring or self-throttling of data to reduce the throughput. A properly engineered system will, from the outset and when significant changes in requirements occur, make account for sufficient network bandwidth, computing resources, middleware, operating systems, and software components for the throughput performance required.",
+          "location": "Page 36, Section 2"
+        }
+      ],
+      "gap_or_conflict": "The document states that the GMSEC API will not perform monitoring or self-throttling of data to reduce throughput, directly contradicting the requirement."
+    },
+    {
+      "requirement_id": "GMSEC-C2-079",
+      "classification": "NC",
+      "justification": "The document explicitly states that the C2CX Device message is not intended to communicate with the device, i.e., to request the status of or configure the device; it is used to report status.",
+      "evidence": [
+        {
+          "excerpt": "A designated software component would gather the status of the device(s) and publish the information with the Device C2CX message. This message is not intended to communicate with the device; that is, request the status of, or configure the device.",
+          "location": "Page 173, Section 5.2.2.2.2.3"
+        }
+      ],
+      "gap_or_conflict": "The requirement states that C2CX Device messages shall be used to request device status and configure devices, whereas the document explicitly specifies that this message is not intended to request the status of or configure the device."
+    },
+    {
+      "requirement_id": "GMSEC-COMM-080",
+      "classification": "NC",
+      "justification": "The document does not require cryptographic encryption and mutual authentication for every middleware message exchange; rather, subscriptions are generally public, and security options that privatize communication or add authentication/certificates are either optional or listed under future considerations.",
+      "evidence": [
+        {
+          "excerpt": "Within the GMSEC architecture, subscriptions are generally public, with any component able to subscribe to any message. However, additional security options will also allow message publication and subscription to be privatized.",
+          "location": "Page 323, Section 6.1.3"
+        },
+        {
+          "excerpt": "1. Content\na. Security\ni. Add Login and Logout (authentication) messages to Control and Monitor category\nii. Add messages and mechanism for lock and key, or digital certificates",
+          "location": "Page 365, Appendix D"
+        }
+      ],
+      "gap_or_conflict": "The document contradicts the requirement for mandatory encryption and mutual authentication on every message exchange by establishing that subscriptions are generally public and that authentication and digital certificate mechanisms are future considerations."
+    },
+    {
+      "requirement_id": "GMSEC-COMM-081",
+      "classification": "NC",
+      "justification": "Although the document establishes the Request/ACK/Interim Status/Response pattern supporting ACK, any number of Working/Keep Alive interim responses, and a final response, it explicitly states that there is no defined interval between the Request and multiple Response messages.",
+      "evidence": [
+        {
+          "excerpt": "This pattern provides for the following responses:\n• Initial Response message with an Acknowledgement (ACK) status\n• Any number of interim Response messages with a status of “Working/Keep Alive”\n• A final Response message with the status of the request and possibly information generated from processing the request.",
+          "location": "Page 88, Section 4.3.2.4.1"
+        },
+        {
+          "excerpt": "Due to the variable nature of time required to process requests, there is no defined interval between the Request and (multiple) Response messages.",
+          "location": "Pages 73-74, Section 4.2.1.3"
+        },
+        {
+          "excerpt": "The number and frequency of the interim Response messages are left up to the interacting components to be determined prior to execution.",
+          "location": "Page 88, Section 4.3.2.4.1"
+        }
+      ],
+      "gap_or_conflict": "The document explicitly contradicts the requirement that the interval between interim responses be fixed by the GMSEC standard, stating there is no defined interval and that timing/frequency is left up to the interacting components."
+    }
+  ]
+}

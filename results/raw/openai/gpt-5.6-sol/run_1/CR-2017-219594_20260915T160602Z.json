@@ -1,0 +1,128 @@
+{
+  "results": [
+    {
+      "requirement_id": "CGDSDD-SAFE-082",
+      "classification": "FC",
+      "justification": "The document explicitly establishes that the CGD displays critical FIM information in the flight crew’s PFOV and must ensure that only valid information, not misleading or hazardous information, is displayed.",
+      "evidence": [
+        {
+          "excerpt": "The purpose of the CGD system is to display critical FIM information to the flight crew in their PFOV.",
+          "location": "Section 3.1, document page 9"
+        },
+        {
+          "excerpt": "The CGD displays must therefore perform display functions in a manner to ensure only valid information is provided and misleading and hazardous information is not displayed in the PFOV.",
+          "location": "Section 3.1, document page 9"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "CGDSDD-COMM-083",
+      "classification": "FC",
+      "justification": "The documented architecture uses a CGDServer on the Master EFB as a dual server, with FIMio as its TCP/IP client, multiple CGD displays as HTTP/WebSocket clients, and application data flowing primarily from FIMio through CGDServer to the displays.",
+      "evidence": [
+        {
+          "excerpt": "CGD System Architecture consists of a central dual server based solution. The dual server concept is where a single CGD component, the “CGD Server” executes on the Master EFB as a server to both the EFB FIM IO function to accept data from FIM application and as CGD display server for the CGD display devices. The FIM IO becomes a TCP/IP client on the same device. The CGD displays become HTTP and Web Socket clients on different devices.",
+          "location": "Section 4.1, document page 12"
+        },
+        {
+          "excerpt": "Application data flows primarily in one direction. Given that TCP/IP is being used for both CGD Server interfaces, there is low-level bi-directional communication. Application layer information flows only in one direction between FIM IO and CGD Server and from CGD Server to CGD Displays.",
+          "location": "Section 4.1, document page 12"
+        },
+        {
+          "excerpt": "Multiple Web Socket connections are allowed.",
+          "location": "Section 5.1.1, document page 19"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "CGDSDD-SW-084",
+      "classification": "NC",
+      "justification": "The document assigns the two-hertz rate and principal normal-operation timing source to the external EFB FIM application/FIM IO, rather than having Boeing CGD software internally generate and fully own it.",
+      "evidence": [
+        {
+          "excerpt": "To that end the EFB FIM application (via FIM IO) will send data to the CGD system at precisely a two hertz rate. This data rate will be the main timing element used by normal operations for drawing and animating the CGD displays.",
+          "location": "Section 4.1, document page 13"
+        },
+        {
+          "excerpt": "CGD rate is commanded by external (Honeywell) message rate and is not allocated to Boeing CGD software",
+          "location": "Appendix C, Table 2, SRS 2.2.3, document page 55"
+        }
+      ],
+      "gap_or_conflict": "The requirement assigns internal generation and full ownership of the two-hertz timing source to Boeing CGD software, while the document explicitly assigns that rate and timing driver to the external Honeywell FIM message rate."
+    },
+    {
+      "requirement_id": "CGDSDD-SAFE-085",
+      "classification": "FC",
+      "justification": "The document requires all active CGD displays to present “CONNECTION LOST” with an error reason and requires all current display information to be removed whenever non-normal connectivity is detected.",
+      "evidence": [
+        {
+          "excerpt": "Non-normal operations that result in loss of connectivity provide a single message to the flight crew (on all active CGD displays) stating “CONNECTION LOST” and an error reason.",
+          "location": "Section 4.2.1, document page 15"
+        },
+        {
+          "excerpt": "Any time non-normal connectivity is detected the current display information in all display areas is removed from the display and the “CONNECTION LOST” message is displayed.",
+          "location": "Section 4.2.1, document page 16"
+        },
+        {
+          "excerpt": "In addition to the “CONNECTION LOST” message, a sub-message below (and in smaller font) provides a reason for the error.",
+          "location": "Section 5.2.1, document page 22"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "CGDSDD-DATA-086",
+      "classification": "NC",
+      "justification": "The document specifies the opposite behavior: corrupted JSON is ignored, a NAK is sent, and a full update is triggered for the next display cycle.",
+      "evidence": [
+        {
+          "excerpt": "Missing or corrupted data in a CGD Server message will cause a JSON parsing error. This will cause corrupted data to be delayed for this one half second cycle. The CGD Display will send a NAK message to CGD Server over Web Socket, which will trigger a full update of all data (to all CGD Displays) on the next display cycle.",
+          "location": "Section 4.2.1, document page 16"
+        },
+        {
+          "excerpt": "A corrupted JSON message results in a NAK message being sent to CGD Server, and the incoming JSON data is ignored.",
+          "location": "Section 5.2.3.2, document page 31"
+        }
+      ],
+      "gap_or_conflict": "The requirement prohibits rejecting the corrupted update, sending a NAK, or requesting a full update; the document explicitly requires all three contrary behaviors."
+    },
+    {
+      "requirement_id": "CGDSDD-COMM-087",
+      "classification": "PC",
+      "justification": "The WebSocket-based server-side data-push aspect is clearly established, but the document does not establish cryptographic encryption or mutual authentication for every JSON message.",
+      "evidence": [
+        {
+          "excerpt": "The concept is to use a “REST-ful” interface and allow efficient server updates to the HTTP clients.",
+          "location": "Appendix B, document page 39"
+        },
+        {
+          "excerpt": "However, Web Sockets have been designed to eliminate the risk and provide server-side data push efficiently and securely. Web Sockets are layered over the HTTP protocol on the browser. This allows a persistent connection and alleviates security concerns about the server driving the client. The peer-per-message formats are JSON text strings.",
+          "location": "Appendix B, document page 39"
+        }
+      ],
+      "gap_or_conflict": "Cryptographic encryption and mutual authentication for every JSON message are not specified or otherwise established."
+    },
+    {
+      "requirement_id": "CGDSDD-SW-088",
+      "classification": "NC",
+      "justification": "The test plan specifies simulator-driven scripted testing and testing on actual hardware, but it explicitly states that actual tests and results are contained in other documents rather than this SDD.",
+      "evidence": [
+        {
+          "excerpt": "Display oriented requirements will be tested and demonstrated using the CGD Simulator concept. The FIMio.js simulation will be used in place of Honeywell FIM software. It will drive the actual CGDServer and cgd.html software components together in an integrated CGD system. Test procedures will be developed, primarily using test scripts of JSON messages to simulate and stimulate CGDServer and cgd.html execution, processing and rendering.",
+          "location": "Appendix C, Section C.1, document page 43"
+        },
+        {
+          "excerpt": "In any case all scripted verification testing will be completed on actual hardware at least once for the final verification effort.",
+          "location": "Appendix C, Section C.1, document page 43"
+        },
+        {
+          "excerpt": "The actual tests and results are contained in the “CGD Test Report” (along with updated matrix) and in the “CGD Systems Test Plan”. Please refer to these documents for final and accurate information related to software unit testing implementation.",
+          "location": "Appendix C, document page 42"
+        }
+      ],
+      "gap_or_conflict": "The requirement says this SDD must contain the final accurate unit-test results, but the document explicitly directs readers to separate reports for the actual tests, results, and final accurate unit-testing information."
+    }
+  ]
+}

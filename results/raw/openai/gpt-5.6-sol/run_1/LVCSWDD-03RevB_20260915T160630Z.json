@@ -1,0 +1,108 @@
+{
+  "results": [
+    {
+      "requirement_id": "LVCSWDD-COMM-089",
+      "classification": "FC",
+      "justification": "The document states that the LVC Gateway integrates components unable to connect directly through HLA and requires each client, upon initial connection, to send a handshake identifying its publish and subscribe message types.",
+      "evidence": [
+        {
+          "excerpt": "The LVC Gateway will integrate participating components that do not have the capability to connect directly to the LVC environment through the HLA.",
+          "location": "Page 7, Section 4.0"
+        },
+        {
+          "excerpt": "Upon initial network connection, each client will send a handshake message to the Gateway defining the message types to which the client will publish and subscribe.",
+          "location": "Page 7, Section 5.0"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "LVCSWDD-SW-090",
+      "classification": "FC",
+      "justification": "The document explicitly establishes that the XML input configuration file defines interface types, interface socket types, and data structures transmitted by the LVC Gateway.",
+      "evidence": [
+        {
+          "excerpt": "The Extensible Markup Language (XML) input configuration file is used to define the LVC Gateway configuration in term of interface types, interface socket types, and data structures that are transmitted by the LVC Gateway.",
+          "location": "Page 8, Section 5.1"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "LVCSWDD-DATA-091",
+      "classification": "FC",
+      "justification": "The document explicitly states that the GDL subscribes to and records all Gateway messages in recording mode, publishes all messages in playback mode, and records every message type in an ASCII comma-delimited CSV file.",
+      "evidence": [
+        {
+          "excerpt": "The handshake message will specify that the GDL will subscribe to and record all messages transmitted by the LVC Gateway (i.e., Flight Plan, Flight State, Flight Trajectory Intent, SAA, Saa Omni Band, Stratway+ Bands, Trial Trajectory Intent and Aircraft Delete) in the recording mode, while it will publish all messages when in the playback mode.",
+          "location": "Page 28, Section 6.0"
+        },
+        {
+          "excerpt": "Data messages of every type will be recorded in an ASCII comma-delimited CSV data file.",
+          "location": "Page 28, Section 6.0"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "LVCSWDD-FM-092",
+      "classification": "PC",
+      "justification": "The document establishes periodic heartbeat messages and deletion of tracks associated with an unresponsive client, but it does not establish automatic restart of the failed client process.",
+      "evidence": [
+        {
+          "excerpt": "The LVC Gateway will send a periodic heartbeat message to each client to check the health of the connection.",
+          "location": "Page 8, Section 5.0"
+        },
+        {
+          "excerpt": "If the socket connection does not reply in a timely manner due to a client process crash, process disconnect (voluntary or involuntary) or socket failure, the LVC Gateway will send the delete message out to the LVC system for tracks associated with that client.",
+          "location": "Page 8, Section 5.0"
+        }
+      ],
+      "gap_or_conflict": "The document does not state that the LVC Gateway automatically restarts a failed client process."
+    },
+    {
+      "requirement_id": "LVCSWDD-SAFE-093",
+      "classification": "PC",
+      "justification": "The document establishes SaaProc support for auto-resolution, trial planning, and Omni Bands, but does not establish independent verification of each JADEM-generated threat result before forwarding it for display.",
+      "evidence": [
+        {
+          "excerpt": "SaaProc supports two conflict resolution functionalities: auto-resolution and trial planning.",
+          "location": "Page 31, Section 8.0"
+        },
+        {
+          "excerpt": "An additional alerting capability is provided in the form of Omni Bands. The Omni Bands algorithm is implemented in the JADEM environment together with the alerting and Autoresolver algorithms.",
+          "location": "Page 31, Section 8.0"
+        },
+        {
+          "excerpt": "Threat levels and resolutions produced by SAA during the auto-resolution conflict detection phase as well as the results of trail planning are displayed graphically on VSCS.",
+          "location": "Page 31, Section 8.0"
+        }
+      ],
+      "gap_or_conflict": "No independent verification of each JADEM-generated threat result before forwarding it for display is described."
+    },
+    {
+      "requirement_id": "LVCSWDD-COMM-094",
+      "classification": "II",
+      "justification": "The document establishes TCP/IP socket communication among the identified components, but provides no information showing that those communications are encrypted or mutually authenticated.",
+      "evidence": [
+        {
+          "excerpt": "Test participants and simulation components will connect as clients to the LVC Gateway’s socket server.",
+          "location": "Page 7, Section 5.0"
+        },
+        {
+          "excerpt": "The LVC Gateway Data Logger (GDL) is designed as a client to the LVC Gateway using TCP/IP client socket interface protocol.",
+          "location": "Page 28, Section 6.0"
+        },
+        {
+          "excerpt": "The LVC Gateway Toolbox will be implemented as a server such that the LVC Gateway will connect to it as a client.",
+          "location": "Page 29, Section 7.1"
+        },
+        {
+          "excerpt": "The LVCServer object will setup the TCP/IP server socket interface with the predefined port number using InetPort and InetPortImpol classes.",
+          "location": "Page 29, Section 7.1"
+        }
+      ],
+      "gap_or_conflict": "The document does not specify encryption or mutual authentication for TCP/IP socket communications."
+    }
+  ]
+}

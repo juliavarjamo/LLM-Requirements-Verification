@@ -1,0 +1,99 @@
+{
+  "results": [
+    {
+      "requirement_id": "BRAHMSGUM-SAFE-032",
+      "classification": "FC",
+      "justification": "The document explicitly establishes that Brahms and Brahms-GÜM model people, tools, facilities/vehicles, and geography as a distributed air transportation work system composed of interactive subsystems.",
+      "evidence": [
+        {
+          "excerpt": "Brahms is a multi-agent simulation system that models people, tools, facilities/vehicles, and geography to simulate the current air transportation system as a collection of distributed, interactive subsystems (e.g., airports, air-traffic control towers and personnel, aircraft, automated flight systems and air-traffic tools, instruments, crew).",
+          "location": "Page 13, Section 1"
+        },
+        {
+          "excerpt": "In the Brahms modeling framework, the air transportation system is modeled as a collection of distributed, interactive subsystems (e.g., airports, air-traffic control towers and personnel, aircraft, automated flight systems and air-traffic tools, instruments, crew). Each subsystem, whether a person, such as an air traffic controller, or a tool, such as the ATCC radar, is modeled independently with properties and contextual behaviors.",
+          "location": "Page 14, Section 2"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "BRAHMSGUM-SAFE-033",
+      "classification": "PC",
+      "justification": "The document clearly establishes that Brahms-GÜM enables what-if analysis of alternative work system configurations. However, the document does not establish that Brahms-GÜM automatically certifies TCAS for operational deployment; rather, verifying and validating work system simulations is explicitly noted as not an entirely automatic process, and verification/certification methods for TCAS are described as ongoing research areas.",
+      "evidence": [
+        {
+          "excerpt": "Brahms-GÜM is a modeling framework enabling “what if” analysis of alternative work system configurations and thus facilitating design of alternative operations concepts.",
+          "location": "Page 13, Section 1"
+        },
+        {
+          "excerpt": "In summary, verifying and validating a work system simulation is not an entirely automatic or automatable process. Rather, people must play a role in determining whether a work system simulation output is valid and useful.",
+          "location": "Page 192, Section 12.5"
+        }
+      ],
+      "gap_or_conflict": "The capability to automatically certify TCAS for operational deployment is unsupported and unestablished in the document."
+    },
+    {
+      "requirement_id": "BRAHMSGUM-SW-034",
+      "classification": "NC",
+      "justification": "The document explicitly contradicts the requirement by stating that disciplined documentation of the source of every workframe, assumptions, simplifications, and the history of modifications with justifications was not maintained during the modeling process, but rather was identified as a lesson learned that would have greatly benefited the project.",
+      "evidence": [
+        {
+          "excerpt": "In particular, the modeling process would have benefited greatly—as well as future research using Brahms-GÜM—by disciplined documentation of the source of every WF, what assumptions and simplifications were made, and the history of modifications with justifications (e.g., interaction effects). Such records were not necessary when developing other Brahms models, but the complexity of this simulation made it difficult at times to remember or to reflect on how the model was being designed (e.g., modeling reading the radar as analogous to communicating with a radio was inadequate to model ATCO’s decision of which aircraft to advise to descend).",
+          "location": "Page 214, Section 13.4"
+        }
+      ],
+      "gap_or_conflict": "The requirement mandates that model development document the source of every workframe, assumptions, simplifications, and modification history with justifications, but the document explicitly reveals that such records were not maintained during the project."
+    },
+    {
+      "requirement_id": "BRAHMSGUM-SAFE-035",
+      "classification": "NC",
+      "justification": "The document explicitly contradicts the requirement that all ten Überlingen simulation runs result in collision outcomes. In the ten simulation runs reported in Table 10-2, only two runs (runs 5 and 8) resulted in a collision, while the other eight runs did not.",
+      "evidence": [
+        {
+          "excerpt": "Table 10-2: Outcomes of ten simulation runs of Überlingen scenario. Bold indicates greatest potential for collision (ATCO intervenes between TA and RA; both aircraft descending)",
+          "location": "Page 154, Table 10-2"
+        },
+        {
+          "excerpt": "When ATCO intervenes between TA and RA (as at Überlingen; runs 4, 5, 7, 8, 9), outcome depends on timing with 2/5 runs resulting in a collision (defined as vertical separation less than 100 feet, which is within 128 ft precision of BFU Report values; runs 5, 8)",
+          "location": "Page 154, Section 10.5"
+        }
+      ],
+      "gap_or_conflict": "Only 2 of the 10 simulation runs resulted in a collision, contradicting the requirement that all ten runs result in collision outcomes."
+    },
+    {
+      "requirement_id": "BRAHMSGUM-C2-036",
+      "classification": "NC",
+      "justification": "The document explicitly contradicts the requirement, stating that TCAS advisories should be interpreted by pilots as relevant information rather than indisputable commands, and emphasizing that pilot and controller judgment is always required.",
+      "evidence": [
+        {
+          "excerpt": "This critical evaluation of TCAS—that parts of the program’s operation cannot be validated because justifications have been lost—strongly supports the view that TCAS advisories today should be interpreted by pilots as relevant information, but not indisputable commands.",
+          "location": "Page 202, Section 12.8"
+        },
+        {
+          "excerpt": "Rather than being an agent dictating action that must always be obeyed, TCAS is just an important source of information—implying extremely urgent need for attention—that the pilot must relate to the broader context and information. The bottom line is that a judgment was and always is required in responding to TCAS",
+          "location": "Page 218, Section 13.5.3"
+        }
+      ],
+      "gap_or_conflict": "The document states that TCAS advisories must be interpreted as relevant information requiring human judgment rather than indisputable commands that do not require judgment."
+    },
+    {
+      "requirement_id": "BRAHMSGUM-SW-037",
+      "classification": "II",
+      "justification": "The document does not provide information about using machine learning algorithms to predict pilot intent from real-time sensor data. The Brahms simulation models agent activities, thoughtframes, workframes, and rule-based interactions rather than machine learning intent prediction.",
+      "evidence": [],
+      "gap_or_conflict": "There is no information in the document concerning the use of machine learning algorithms to predict pilot intent from real-time sensor data."
+    },
+    {
+      "requirement_id": "BRAHMSGUM-SW-038",
+      "classification": "II",
+      "justification": "The document discusses generating chronological simulation logs and text traces, but does not provide any information regarding exporting logs using a JSON schema or incorporating cryptographic digital signatures.",
+      "evidence": [
+        {
+          "excerpt": "Key events that occur during the simulation are logged chronologically in a file that constitutes a readable trace of the interactions among the ATCO, pilots, and automated systems. The log is defined by “print” actions in workframes (see annotated example Appendix 26).",
+          "location": "Page 138, Section 10.1"
+        }
+      ],
+      "gap_or_conflict": "Exporting simulation logs via a JSON schema and using cryptographic digital signatures are neither described nor mentioned in the document."
+    }
+  ]
+}

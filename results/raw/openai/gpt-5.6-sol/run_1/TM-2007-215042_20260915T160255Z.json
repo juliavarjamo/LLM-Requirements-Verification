@@ -1,0 +1,156 @@
+{
+  "results": [
+    {
+      "requirement_id": "STRS-SW-052",
+      "classification": "FC",
+      "justification": "The document requires an Open System Architecture approach, defines openness in terms of published functions, interfaces, components, or design rules, and states that this facilitates interoperability and minimizes the impact of component upgrades.",
+      "evidence": [
+        {
+          "excerpt": "The STRS Architecture shall utilize an Open System Architecture approach.",
+          "location": "Page 8, Section 5.2"
+        },
+        {
+          "excerpt": "When functions, interfaces, components, and/or design rules are defined and published, the architecture is open.",
+          "location": "Page 8, Section 5.2"
+        },
+        {
+          "excerpt": "Open architectures facilitates interoperability among commercial and Government developers and minimizes the operational impact of upgrading hardware and software components.",
+          "location": "Page 8, Section 5.2"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "STRS-COMM-053",
+      "classification": "PC",
+      "justification": "Reliable operation during remote partial and full firmware and software reconfiguration is explicitly required. Recovery to the last configuration is discussed for fault conditions, including failed uploads, but a guaranteed rollback after every failed reconfiguration is not established.",
+      "evidence": [
+        {
+          "excerpt": "The STRS Architecture shall allow the radio to maintain reliable operation during remote partial and full reconfiguration of firmware and software.",
+          "location": "Page 8, Section 5.4"
+        },
+        {
+          "excerpt": "Recovery of the radio to an operational state after a fault condition (e.g., power loss, failed uploads, software errors, Single Event Upsets) will support critical continuity of operations.",
+          "location": "Page 11, Section 5.17"
+        },
+        {
+          "excerpt": "The radio must be able to return to full operation (restores back to last radio configuration/parameters/operational settings prior to fault condition) without need for external equipment or procedures.",
+          "location": "Page 11, Section 5.17"
+        }
+      ],
+      "gap_or_conflict": "The document does not guarantee rollback to a previous verified configuration after every failed remote reconfiguration."
+    },
+    {
+      "requirement_id": "STRS-COMM-054",
+      "classification": "PC",
+      "justification": "The architecture explicitly allows operation of more than one waveform. It promotes waveform portability to alternate conforming platforms, but does not require every supported waveform to operate across every compliant implementation without modification.",
+      "evidence": [
+        {
+          "excerpt": "The STRS Architecture shall allow the radio to operate more than one waveform.",
+          "location": "Page 9, Section 5.9"
+        },
+        {
+          "excerpt": "Layering promotes waveform application portability to alternate platforms that conform to the architecture.",
+          "location": "Page 8, Section 5.1"
+        },
+        {
+          "excerpt": "An implementation may not require all aspects of the architecture; therefore, all requirements may not apply to each STRS-compliant software defined radio.",
+          "location": "Page 8, Section 5.0"
+        }
+      ],
+      "gap_or_conflict": "Universal portability of all supported waveforms across every STRS-compliant radio implementation without modification is not established."
+    },
+    {
+      "requirement_id": "STRS-FM-055",
+      "classification": "PC",
+      "justification": "Remote interrogation of BIT, radio functionality status, and last known configuration is explicitly supported. The document discusses fault detection and possible BIT use, but does not establish automated root-cause classification for every detected fault.",
+      "evidence": [
+        {
+          "excerpt": "The STRS Architecture shall allow the radio to provide a Built-In-Test (BIT) and status of the radio functionality, and last known configuration when interrogated remotely.",
+          "location": "Page 10, Section 5.15"
+        },
+        {
+          "excerpt": "The STRS Architecture shall allow the radio to detect extended loss of operation either due to signal degradation or due to internal malfunction.",
+          "location": "Page 10, Section 5.16"
+        },
+        {
+          "excerpt": "The radio detects a problem and then may issue BITs to attempt to determine if the signal loss is due to hardware or external factors.",
+          "location": "Page 10, Section 5.16"
+        }
+      ],
+      "gap_or_conflict": "Automated root-cause classification for every detected fault is not required or established; BIT issuance is described only as something the radio may do."
+    },
+    {
+      "requirement_id": "STRS-COMM-056",
+      "classification": "PC",
+      "justification": "The architecture is required to use current and adapt to new networking protocols, with CCSDS and IP expressly included. Although future delay-tolerant protocols are contemplated, unconditional support for all such protocols without architecture updates is not established.",
+      "evidence": [
+        {
+          "excerpt": "The STRS Architecture shall allow the radio to use current, and be adaptable to new, networking protocols.",
+          "location": "Page 11, Section 5.19"
+        },
+        {
+          "excerpt": "This includes Consultative Committee for Space Data Systems (CCSDS) and Internet Protocol (IP) including a network infrastructure comprised of dispersed network elements using various communications transport capabilities.",
+          "location": "Page 11, Section 5.19"
+        },
+        {
+          "excerpt": "New delay tolerant protocols are being considered and the architecture must adapt to support these and other future protocols.",
+          "location": "Page 11, Section 5.19"
+        }
+      ],
+      "gap_or_conflict": "The document does not mandate support for all future delay-tolerant protocols without further architecture updates."
+    },
+    {
+      "requirement_id": "STRS-COMM-057",
+      "classification": "PC",
+      "justification": "Secure transmission is explicitly required, but the document does not identify AES-256 or require any specific encryption algorithm for all links.",
+      "evidence": [
+        {
+          "excerpt": "The STRS Architecture shall allow the radio to use secure transmission.",
+          "location": "Page 11, Section 5.21"
+        },
+        {
+          "excerpt": "Transmission security shall deny unauthorized access to information while being transported over the radio to protect capabilities and waveforms.",
+          "location": "Page 11, Section 5.21"
+        }
+      ],
+      "gap_or_conflict": "A mandatory AES-256 encryption algorithm for all radio links is not established."
+    },
+    {
+      "requirement_id": "STRS-SW-058",
+      "classification": "II",
+      "justification": "The traceability matrix is described as mapping goals and objectives to Level 1 requirements. The document provides no complete verification procedures, test cases, or pass/fail criteria in that matrix, and states that Level 1 requirements are not intended to be verified directly.",
+      "evidence": [
+        {
+          "excerpt": "This traceability matrix was generated to understand how the STRS Goals and Objectives traced and mapped to the STRS Level 1 Requirements.",
+          "location": "Page 13, Section 6.0"
+        },
+        {
+          "excerpt": "The purpose of this matrix is to assure that all Requirements support at least one Goal/Objective, and that all Goals/Objectives are captured in Requirements.",
+          "location": "Page 13, Section 6.0"
+        },
+        {
+          "excerpt": "Level 1 requirements are derived from the goals and objectives and are verifiable but are not intended to be verified directly.",
+          "location": "Page 6, Section 1.2"
+        },
+        {
+          "excerpt": "They will be decomposed into further requirements (Level 2 requirements) which will be verified.",
+          "location": "Page 6, Section 1.2"
+        }
+      ],
+      "gap_or_conflict": "The matrix does not establish verification procedures, test cases, or pass/fail criteria for every Level 1 requirement."
+    },
+    {
+      "requirement_id": "STRS-COMM-116",
+      "classification": "II",
+      "justification": "The document requires support for remote partial and full reconfiguration but specifies no completion time or 60-second limit.",
+      "evidence": [
+        {
+          "excerpt": "The STRS Architecture shall allow the radio to maintain reliable operation during remote partial and full reconfiguration of firmware and software.",
+          "location": "Page 8, Section 5.4"
+        }
+      ],
+      "gap_or_conflict": "No reconfiguration completion time, including the required 60-second limit measured from initiation, is provided."
+    }
+  ]
+}

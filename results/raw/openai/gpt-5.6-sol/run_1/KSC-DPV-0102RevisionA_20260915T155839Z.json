@@ -1,0 +1,115 @@
+{
+  "results": [
+    {
+      "requirement_id": "DPVICD-DATA-016",
+      "classification": "FC",
+      "justification": "The document explicitly states that MPC3 consists of two files and identifies them as a mission setup file and a data file.",
+      "evidence": [
+        {
+          "excerpt": "As a result of this effort, MPC3 is now comprised of two files: a mission setup file for defining the objects within the simulation, and a data file that contains the dynamic data for a given simulation/visualization.",
+          "location": "Page 8, Section 5.1"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "DPVICD-DATA-017",
+      "classification": "NC",
+      "justification": "Although the data-level definition specifies exactly one init element and one or more time elements, the supplied MPC3 data-file XML schema explicitly permits zero time elements. This contradicts the required minimum of one time element.",
+      "evidence": [
+        {
+          "excerpt": "Subelements init (1..1)\ntime (1..N)",
+          "location": "Page 35, Section 5.4.1"
+        },
+        {
+          "excerpt": "<xs:element name=\"time\" minOccurs=\"0\" maxOccurs=\"unbounded\">",
+          "location": "Page 57, Appendix C"
+        }
+      ],
+      "gap_or_conflict": "Appendix C permits zero time elements through minOccurs=\"0\", which conflicts with the requirement for one or more time elements."
+    },
+    {
+      "requirement_id": "DPVICD-SW-018",
+      "classification": "PC",
+      "justification": "The mission setup file is explicitly described as containing the object hierarchy, lighting, and cameras for constructing the visualization. The document does not establish that the mission setup file contains material properties.",
+      "evidence": [
+        {
+          "excerpt": "The MPC mission setup file contains the data needed to construct the visualization. This data includes the object hierarchy, lighting, and any cameras for viewing the scene.",
+          "location": "Page 8, Section 5.3"
+        }
+      ],
+      "gap_or_conflict": "The requirement that the mission setup file contain material properties is not established."
+    },
+    {
+      "requirement_id": "DPVICD-SW-019",
+      "classification": "PC",
+      "justification": "The document explicitly establishes EVE support for all six required model formats. MTL support is stated only for DON, not for EVE.",
+      "evidence": [
+        {
+          "excerpt": "EVE is built with OpenSceneGraph and can support models in OBJ, IVE, STL, FLT, DAE, and 3DS formats.",
+          "location": "Page 45, Section 7"
+        },
+        {
+          "excerpt": "DON supports models in OBJ format and textures in MTL.",
+          "location": "Page 45, Section 6"
+        }
+      ],
+      "gap_or_conflict": "EVE support for MTL texture files is not established."
+    },
+    {
+      "requirement_id": "DPVICD-DATA-020",
+      "classification": "NC",
+      "justification": "The document requires the MPC3 mission-file version value to be 3.0, which directly conflicts with the required value of 2.0.",
+      "evidence": [
+        {
+          "excerpt": "version\nDescription: Defines the version of the MPC file.\nOccurrence: Required\nType: String\nValues: 3.0\nDefault: None",
+          "location": "Page 10, Section 5.3.1"
+        },
+        {
+          "excerpt": "<xs:attribute name=\"version\" type=\"xs:string\" use=\"required\" fixed=\"3.0\"/>",
+          "location": "Page 53, Appendix B"
+        }
+      ],
+      "gap_or_conflict": "The mission-file version is required and fixed as 3.0 rather than 2.0."
+    },
+    {
+      "requirement_id": "DPVICD-DATA-021",
+      "classification": "NC",
+      "justification": "The document explicitly restricts a mission file to one scene section, contradicting the requirement to support multiple scene sections.",
+      "evidence": [
+        {
+          "excerpt": "Only one scene section is allowed within the mission file and is required.",
+          "location": "Page 11, Section 5.3.2"
+        },
+        {
+          "excerpt": "scene (1..1)",
+          "location": "Page 11, Section 5.3.1"
+        }
+      ],
+      "gap_or_conflict": "The document allows exactly one scene section rather than multiple scene sections."
+    },
+    {
+      "requirement_id": "DPVICD-SW-022",
+      "classification": "II",
+      "justification": "The document does not specify AES-256 encryption, any other encryption mechanism, or a requirement to encrypt MPC3 mission and data files before import.",
+      "evidence": [],
+      "gap_or_conflict": "The required AES-256 encryption mechanism and the condition that encryption occur before import are not documented."
+    },
+    {
+      "requirement_id": "DPVICD-COMM-023",
+      "classification": "II",
+      "justification": "The document recognizes network telemetry and identifies an IP:Port as a possible source, but it does not establish use of an MQTT broker or any required MQTT topic naming convention.",
+      "evidence": [
+        {
+          "excerpt": "Defines the type of telemetry as either a discrete data file or a data set that will be streamed via the network.",
+          "location": "Page 32, Section 5.3.3"
+        },
+        {
+          "excerpt": "Values: IP:Port or user defined file path. File path is either absolute, or relative to Telemetries Base File Path",
+          "location": "Page 33, Section 5.3.3"
+        }
+      ],
+      "gap_or_conflict": "Use of an MQTT broker and a required topic naming convention are not specified."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "results": [
+    {
+      "requirement_id": "IPASPLD-SW-067",
+      "classification": "FC",
+      "justification": "The document establishes that the PLD uses an FPGA wrapper for platform-specific interfaces, abstracts those interfaces from the waveform, and permits replacement of the test waveform with user-developed signal-processing logic.",
+      "evidence": [
+        {
+          "excerpt": "The FPGA wrapper in an STRS radio is platform specific, abstracts all interfaces away from the waveform, and contains any functionality needed by all waveforms using the platform.",
+          "location": "Section 3.3, NASA report page 5"
+        },
+        {
+          "excerpt": "A future user of the platform for an STRS radio would use the FPGA wrapper and replace the test waveform with their own radio signal processing functions.",
+          "location": "Section 2.1, NASA report page 2"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "IPASPLD-COMM-068",
+      "classification": "FC",
+      "justification": "The document states that the GPM controls and configures the waveform by sending commands over Ethernet and exchanges packetized streaming data with the FPGA over the same port.",
+      "evidence": [
+        {
+          "excerpt": "The GPM sends commands over an Ethernet port to the FPGA to control and configure the waveform. The GPM also streams packetized data to the FPGA and receives packetized streaming data from the FPGA over the same Ethernet port.",
+          "location": "Section 2.3, NASA report page 3"
+        },
+        {
+          "excerpt": "The GPM processor (eBOX620–110–FL) transmits and receives command and response packets over a UDP port number that is separate from the UDP port used for streaming data.",
+          "location": "Section 2.4, NASA report page 4"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "IPASPLD-COMM-069",
+      "classification": "PC",
+      "justification": "RF-board configuration by MicroBlaze and UART output of RF configuration information are established, but dynamic RF-gain optimization during live operation is not established.",
+      "evidence": [
+        {
+          "excerpt": "The MicroBlaze™ processor core is used for the Xilinx® Virtex®-6 FPGA that is used in the iPAS radio design to configure the front-end board (AD–FMCOMMS1–EBZ).",
+          "location": "Section 3.6, NASA report page 8"
+        },
+        {
+          "excerpt": "The MicroBlaze™ processor uses a UART peripheral to display the configuration of the RF front-end board (AD–FMCOMMS1–EBZ). When the MicroBlaze™ processor starts after a power-on or reset, the UART will send the following information to a terminal—ADC and DAC sampling rates, variable-gain amplifier (VGA) gain, and Rx and Tx RF frequency.",
+          "location": "Section 3.6, NASA report page 8"
+        },
+        {
+          "excerpt": "The main.c was edited to configure the ADC sampling rate (196.608 MHz), the DAC sampling rate (196.608 MHz), and the Rx RF gain (+10 dB).",
+          "location": "Section 3.6, NASA report page 8"
+        }
+      ],
+      "gap_or_conflict": "The document does not establish that the MicroBlaze processor dynamically optimizes RF gain during live operation."
+    },
+    {
+      "requirement_id": "IPASPLD-DATA-070",
+      "classification": "PC",
+      "justification": "The document establishes insertion of Ethernet packet headers and calculation of the IP header checksum, but it does not establish a configurable cryptographic authentication tag in every payload.",
+      "evidence": [
+        {
+          "excerpt": "When packets are sent from the FPGA to the GPM processor, the packet headers must be inserted when the packets are formed.",
+          "location": "Section 3.5, NASA report page 7"
+        },
+        {
+          "excerpt": "In each case, 42 bytes are Ethernet header bytes that consist of the media access control (MAC) header (14 bytes), Internet Protocol (IP) header (20 bytes), and User Datagram Protocol (UDP) header (8 bytes).",
+          "location": "Section 2.4, NASA report page 4"
+        },
+        {
+          "excerpt": "The UDP checksum field is optional and is set to zero for all packets created by the FPGA. The IP datagram header checksum must be calculated, however.",
+          "location": "Section 3.5, NASA report page 7"
+        }
+      ],
+      "gap_or_conflict": "No configurable cryptographic authentication tag, or its inclusion in every payload, is documented."
+    },
+    {
+      "requirement_id": "IPASPLD-SW-071",
+      "classification": "PC",
+      "justification": "Simulation of the VHDL design using test benches is established, but the document does not include or identify a requirements traceability matrix with pass/fail criteria for every module.",
+      "evidence": [
+        {
+          "excerpt": "Much of the iPAS STRS radio FPGA design was thoroughly simulated using test benches and the Xilinx® ISE simulator (iSIM). Information about test benches is included with each module description in Section 4.0 of this document. Simulation was used during development to test and debug the VHDL code implementation.",
+          "location": "Section 5.0, NASA report page 67"
+        }
+      ],
+      "gap_or_conflict": "A requirements traceability matrix containing pass/fail criteria for every module is not established."
+    },
+    {
+      "requirement_id": "IPASPLD-COMM-072",
+      "classification": "II",
+      "justification": "The document establishes Ethernet/UDP exchange of command, response, and streaming packets, but provides no defining information about encryption or mutual authentication between the GPM and FPGA.",
+      "evidence": [
+        {
+          "excerpt": "The GPM processor (eBOX620–110–FL) transmits and receives command and response packets over a UDP port number that is separate from the UDP port used for streaming data.",
+          "location": "Section 2.4, NASA report page 4"
+        },
+        {
+          "excerpt": "The GPM also streams packetized data to the FPGA and receives packetized streaming data from the FPGA over the same Ethernet port.",
+          "location": "Section 2.3, NASA report page 3"
+        }
+      ],
+      "gap_or_conflict": "The document does not specify that command, response, or streaming packets are encrypted or mutually authenticated."
+    },
+    {
+      "requirement_id": "IPASPLD-SW-073",
+      "classification": "NC",
+      "justification": "The document explicitly states that the test waveform does not fully implement all radio signal-processing functionality and that users may replace it with their own waveform.",
+      "evidence": [
+        {
+          "excerpt": "The test waveform does not fully implement all the signal processing functionality for a radio, but it exercises and demonstrates each interface in the FPGA wrapper.",
+          "location": "Section 2.1, NASA report page 2"
+        },
+        {
+          "excerpt": "A future user of the platform for an STRS radio would use the FPGA wrapper and replace the test waveform with their own radio signal processing functions.",
+          "location": "Section 2.1, NASA report page 2"
+        },
+        {
+          "excerpt": "A waveform developer would remove this module and replace it with his or her custom waveform module.",
+          "location": "Section 4.2, NASA report page 38"
+        }
+      ],
+      "gap_or_conflict": "The requirement's full-functionality and non-replaceability provisions are both explicitly contradicted."
+    },
+    {
+      "requirement_id": "IPASPLD-SW-074",
+      "classification": "NC",
+      "justification": "The document explicitly states that the RF-board reference design is used only for configuration and not for the data paths.",
+      "evidence": [
+        {
+          "excerpt": "It was decided to use the reference design only for the configuration of the RF board and not for the data paths.",
+          "location": "Section 2.4, NASA report page 4"
+        },
+        {
+          "excerpt": "The FPGA wrapper will, therefore, be able to interface directly to the DAC and ADC through VHSIC Hardware Development Language (VHDL) in the Xilinx® Integrated Synthesis Environment (ISE) Project Navigator.",
+          "location": "Section 2.4, NASA report page 4"
+        }
+      ],
+      "gap_or_conflict": "Use of the reference design for FPGA data paths is explicitly excluded."
+    },
+    {
+      "requirement_id": "IPASPLD-DATA-117",
+      "classification": "II",
+      "justification": "The document specifies packet lengths below 1500 bytes but does not identify or establish an Ethernet MTU setting of 1500 bytes.",
+      "evidence": [
+        {
+          "excerpt": "The command packet length was defined to be 49 total bytes. Command responses are 60 bytes in length. Streaming data packets are 557 total bytes.",
+          "location": "Section 2.4, NASA report page 4"
+        },
+        {
+          "excerpt": "The total length of the packets (i.e., the payload portion of each packet) can be changed to accommodate new designs simply by changing the appropriate constants in STRS_Radio_Pkg.vhd.",
+          "location": "Section 2.4, NASA report page 4"
+        }
+      ],
+      "gap_or_conflict": "The configured or supported maximum transmission unit is not stated, so an MTU of exactly 1500 bytes cannot be verified."
+    }
+  ]
+}

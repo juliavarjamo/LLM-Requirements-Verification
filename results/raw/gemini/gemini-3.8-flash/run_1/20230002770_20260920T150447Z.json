@@ -1,0 +1,104 @@
+{
+  "results": [
+    {
+      "requirement_id": "CLDOPS-SAFE-109",
+      "classification": "NC",
+      "justification": "The document states that the CLD partner is expected to establish a mishap response plan addressing reporting, response, investigation, reporting of results, and recurrence prevention. However, the requirement's assertion that mishap response shall never lead to an operational stand-down is explicitly contradicted by the document, which states that an operational stand-down may be imposed depending on the nature and severity of the mishap.",
+      "evidence": [
+        {
+          "excerpt": "It is expected that the CLD partner will establish a mishap response plan to cope with mishaps (including mission failures) and close calls. The plan is expected to address mishap reporting, response, investigation, reporting of results, and mechanisms for instituting action to prevent recurrence.",
+          "location": "Page 5, Mishap Response"
+        },
+        {
+          "excerpt": "Depending on the nature and severity of the mishap, an operational stand-down may be imposed while the mishap response process is undertaken and until sufficient rationale is generated or corrective action implemented to safely resume operations.",
+          "location": "Page 6, Mishap Response"
+        }
+      ],
+      "gap_or_conflict": "The requirement specifies that mishap response shall never lead to an operational stand-down, but the document explicitly states that an operational stand-down may be imposed depending on the nature and severity of the mishap."
+    },
+    {
+      "requirement_id": "CLDOPS-COMM-110",
+      "classification": "FC",
+      "justification": "The document clearly establishes all essential aspects of the requirement. It states that the CLD partner is expected to provide secure data uplink (for Government assets, operational procedures, software applications), secure data downlink (for telemetry, video, recorded data, crew health data), and secure real-time two-way voice and videoconference communications. It also explicitly requires restricted access capability to protect Government crewmember privacy and Government/PI proprietary information for both uplink and downlink communications.",
+      "evidence": [
+        {
+          "excerpt": "The CLD partner is expected to provide the secure data uplink services to permit ground-based operation of (commanding to) onboard Government assets, uplink of operational procedures and uplink of custom (Government-provided) software applications for asset command and control.",
+          "location": "Page 13, Vehicle Capabilities"
+        },
+        {
+          "excerpt": "The CLD partner is expected to provide the secure data downlink services for real-time and non-real-time transmission of vehicle and Government asset and activity telemetry, video, and recorded data to Government ground operators located at NASA facilities and Government PI institutions. The ability to restrict access to secure downlink data to protect Government crewmember privacy and Government and PI proprietary information is critical.",
+          "location": "Page 13, Vehicle Capabilities"
+        },
+        {
+          "excerpt": "The CLD partner is expected to provide secure real-time, two-way voice and videoconference communication between the Government crewmember and Government ground operators located at NASA facilities and Government PI institutions, as well as between the Government crewmember and outreach destinations such as media outlets, event facilities, and schools is required. The ability to restrict secure communications access to protect Government crewmember privacy and Government and PI proprietary information is critical.",
+          "location": "Page 13, Vehicle Capabilities"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "CLDOPS-MO-111",
+      "classification": "NC",
+      "justification": "The requirement states that the CLD partner shall provide extravehicular robotics, EVA, and airlock capabilities as mandatory baseline capabilities. The document explicitly contradicts this by stating there is no requirement for the CLD partner to provide extravehicular robotics capabilities or extravehicular (spacewalk) or airlock capabilities.",
+      "evidence": [
+        {
+          "excerpt": "There is no requirement for the CLD partner to provide extravehicular robotics capabilities. However, in the absence of such, the CLD partner is expected to provide concepts for the installation and removal of external Government payloads.",
+          "location": "Page 12, Vehicle Capabilities"
+        },
+        {
+          "excerpt": "There is no requirement for the CLD partner to provide extravehicular (spacewalk) or airlock capabilities. However, in the absence of such, the CLD partner is expected to provide concepts for installation of external Government payloads.",
+          "location": "Page 12, Vehicle Capabilities"
+        }
+      ],
+      "gap_or_conflict": "The requirement mandates extravehicular robotics, EVA, and airlock capabilities, whereas the document explicitly states there is no requirement for the CLD partner to provide extravehicular robotics capabilities or extravehicular (spacewalk) or airlock capabilities."
+    },
+    {
+      "requirement_id": "CLDOPS-MO-112",
+      "classification": "NC",
+      "justification": "The document specifies that because the CLD partner is responsible for crew training, the CLD partner (not NASA) is assumed to be responsible for assessing training outcomes and formally qualifying individual crewmembers for flight based on performance during training.",
+      "evidence": [
+        {
+          "excerpt": "Because the CLD partner is responsible for crew training, it is assumed that the CLD partner will also be responsible for assessing training outcomes and formally qualifying individual crewmembers for flight based on their performance during training.",
+          "location": "Page 28, Crew Training"
+        },
+        {
+          "excerpt": "Because the CLD partner is responsible for crew training, it is assumed that the CLD partner will also be responsible for assessing training outcomes and formally qualifying individual crewmembers for flight based on their performance during training. It is expected that there will be a mechanism for appeal and/or remedial training if a Government crewmember’s performance is not deemed satisfactory, and that NASA will be a participant in such process.",
+          "location": "Page 29, Crew Training"
+        }
+      ],
+      "gap_or_conflict": "The requirement mandates that NASA issue a formal approval or certification qualifying each crewmember for flight, but the document explicitly states that the CLD partner is responsible for assessing training outcomes and formally qualifying individual crewmembers for flight."
+    },
+    {
+      "requirement_id": "CLDOPS-MO-113",
+      "classification": "NC",
+      "justification": "The requirement specifies that NASA formally approves every onboard activity before execution. The document explicitly states that the CLD partner leads the planning of all activities in all categories, while NASA reviews the integrated timeline for verification, insight, situation awareness, and identification of risks, rather than formally approving every onboard activity. Furthermore, vehicle support and partner activities are managed and planned by the partner, with the goal to maximize CLD partner authority and autonomy and minimize NASA operational involvement.",
+      "evidence": [
+        {
+          "excerpt": "The goals of this approach are to maximize CLD partner authority, autonomy, and control over CLD mission operations and to minimize NASA operational involvement.",
+          "location": "Page 4, The End-to-End Mission Service Concept"
+        },
+        {
+          "excerpt": "The CLD partner is expected to lead planning of all activities in all categories (see notional approaches, below). It is expected that NASA will have insight into all activities planned for execution onboard the CLD while Government crewmembers are present or when Government assets are being operated, for example by being involved in weekly planning meetings, timeline reviews, and/or having access to the mission timeline for all crewmembers.",
+          "location": "Page 32, On-orbit Government Crew and Government Activity Scheduling"
+        },
+        {
+          "excerpt": "NASA reviews the integrated timeline for the purposes of verification, insight, situation awareness, and identification of activities that may pose a risk to Government crewmembers, assets, or mission objectives.",
+          "location": "Page 33, On-orbit Government Crew and Government Activity Scheduling"
+        }
+      ],
+      "gap_or_conflict": "The document specifies that the CLD partner leads integrated activity planning across all categories and NASA's role on the integrated timeline is for verification, insight, situational awareness, and risk identification, contradicting the requirement that NASA formally approve every onboard activity before execution."
+    },
+    {
+      "requirement_id": "CLDOPS-MO-114",
+      "classification": "NC",
+      "justification": "The document explicitly states that NASA does not intend to levy any CLD decommissioning requirements beyond those specified by the FAA and FCC, contradicting the requirement's mandate that the partner implement NASA-specific decommissioning procedures, a NASA-defined data-retention period, and a Government asset closeout report.",
+      "evidence": [
+        {
+          "excerpt": "NASA does not intend to levy any CLD decommissioning requirements beyond those specified by the FAA and Federal Communications Commission (FCC). Decommissioning review entrance and exit criteria documented in NASA Procedural Requirements (NPR) 7123.1 may serve as a reference. It is NASA’s expectation that the FAA, FCC or other government regulatory organization will be responsible for the decommissioning and disposal of the CLD.",
+          "location": "Page 36, Decommissioning"
+        }
+      ],
+      "gap_or_conflict": "The requirement states that the CLD partner shall implement NASA-specific decommissioning procedures, including a NASA-defined post-decommissioning data-retention period and final Government asset closeout report, but the document explicitly states that NASA does not intend to levy any CLD decommissioning requirements beyond those specified by the FAA and FCC."
+    }
+  ]
+}

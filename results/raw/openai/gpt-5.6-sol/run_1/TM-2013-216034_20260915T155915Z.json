@@ -1,0 +1,136 @@
+{
+  "results": [
+    {
+      "requirement_id": "TSAFEICD-COMM-024",
+      "classification": "FC",
+      "justification": "The document explicitly states that socket-interface input records consist of lines of standard ASCII text with fields delimited by spaces.",
+      "evidence": [
+        {
+          "excerpt": "When TSAFE is operated as a server through a socket, the inputs are data records, each consisting of a line of standard ASCII text with data fields delimited by spaces.",
+          "location": "Page 1, Introduction"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "TSAFEICD-SAFE-025",
+      "classification": "FC",
+      "justification": "Table 1 explicitly identifies Vector Amendment, Altitude Amendment, and Track Update as triggering conflict checks and identifies all five other listed record types as not triggering them.",
+      "evidence": [
+        {
+          "excerpt": "Flight Registration FLT addFlight No\nRoute Amendment RTE amendRoute No\nVector Amendment VEC assignVector Yes\nAltitude Amendment ALT amendAltitude Yes\nTrack Update TRK updateTracks Yes\nFlight Deletion DEL delFlight No\nWind Data WND loadWindData No\nIFR Status Change IFR setIFRflag No",
+          "location": "Page 2, Table 1"
+        },
+        {
+          "excerpt": "The table shows that three of the record types, the Track Update and Vector and Altitude Amendments, trigger a conflict check between the flight for which the record applies and all the other traffic in the Center.",
+          "location": "Page 2"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "TSAFEICD-SAFE-026",
+      "classification": "NC",
+      "justification": "The specified conflict-alert format includes the timestamp, conflict identifier, predicted time to loss of separation, minimum-separation ratio, and positions, but defines no unique per-alert severity-code field.",
+      "evidence": [
+        {
+          "excerpt": "# pre (predicted conflict): (1) time/sec (2) conflict pair ID (3) predicted time to LoS/sec\n# (4) min-separation ratio (5) positions at min sep",
+          "location": "Page 7, Conflict Alerts"
+        },
+        {
+          "excerpt": "The format for these three conflict alert record types is identical except for the record type keyword.",
+          "location": "Page 7, Conflict Alerts"
+        },
+        {
+          "excerpt": "Field 1 is the usual record timestamp as defined previously for input records. Field 2 is the conflict identifier, a unique character string that identifies the conflicting pair of flights.",
+          "location": "Pages 7–8, Conflict Alerts"
+        },
+        {
+          "excerpt": "Field 3 gives the time in seconds, relative to the record time, at which the loss of separation is predicted to occur (or is zero if it already occurred). Field 4 gives the predicted minimum separation ratio, defined as the ratio of the (actual or predicted) separation and the required separation. Field 5 is a character string containing the predicted positions at minimum separation (x/nmi, y/nmi, and h/ft) for each flight, separated by a slash.",
+          "location": "Page 8, Conflict Alerts"
+        }
+      ],
+      "gap_or_conflict": "The document defines the complete five-field alert format without the required unique per-alert severity code; the only distinguishing keyword identifies the alert record type."
+    },
+    {
+      "requirement_id": "TSAFEICD-DATA-027",
+      "classification": "PC",
+      "justification": "The document establishes support for deletion records used when a flight is no longer active, but it does not establish an explicit audit confirmation message upon processing a deletion.",
+      "evidence": [
+        {
+          "excerpt": "Flight deletion is represented by the DEL record type, which triggers a call of the delFlight method of TSAFE. It is used to indicate that the flight is no longer active in the Center and can be dropped.",
+          "location": "Page 6, Flight Deletion"
+        },
+        {
+          "excerpt": "# DEL (delete flight): (1) time/sec (2) flight ID\nDEL 1162851098 JBU349/MCO",
+          "location": "Page 6, Flight Deletion"
+        }
+      ],
+      "gap_or_conflict": "No explicit audit confirmation message for a processed deletion is specified."
+    },
+    {
+      "requirement_id": "TSAFEICD-C2-028",
+      "classification": "NC",
+      "justification": "The document explicitly states that TSAFE does not provide a graphical user interface; conflict data are instead sent to a client that alerts the controller.",
+      "evidence": [
+        {
+          "excerpt": "It predicts trajectories for approximately 3 minutes into the future, searches for conflicts, and sends data about predicted conflicts to the client, which uses the data to alert an air traffic controller of conflicts. TSAFE itself does not provide a graphical user interface.",
+          "location": "Page 1, Introduction"
+        }
+      ],
+      "gap_or_conflict": "The required TSAFE graphical user interface is explicitly contradicted by the statement that TSAFE itself does not provide one."
+    },
+    {
+      "requirement_id": "TSAFEICD-C2-029",
+      "classification": "NC",
+      "justification": "The document restricts vector-maneuver bank angles to either 20 or 30 degrees rather than allowing any value from 0 through 45 degrees.",
+      "evidence": [
+        {
+          "excerpt": "Field 5 is the nominal bank angle in degrees. The bank angle can be either 20 or 30 deg, the former representing a standard turn and the latter representing an “expedited” turn.",
+          "location": "Page 9, Conflict Resolutions"
+        }
+      ],
+      "gap_or_conflict": "Permitted bank angles are explicitly limited to 20 or 30 degrees, contradicting the requirement to allow any value between 0 and 45 degrees."
+    },
+    {
+      "requirement_id": "TSAFEICD-COMM-030",
+      "classification": "II",
+      "justification": "The document establishes operation through a standard TCP/IP socket but provides no information about client authentication before input records are accepted.",
+      "evidence": [
+        {
+          "excerpt": "TSAFE can operate as a server through a standard TCP/IP socket, or it can be used as a software library that is called directly.",
+          "location": "Page 1, Introduction"
+        }
+      ],
+      "gap_or_conflict": "The document does not specify whether socket clients are authenticated or whether authentication occurs before input records are accepted."
+    },
+    {
+      "requirement_id": "TSAFEICD-SW-031",
+      "classification": "II",
+      "justification": "Although the document defines timestamps for input and output records, it does not establish persistence of all records to an external audit log.",
+      "evidence": [
+        {
+          "excerpt": "The record timestamp is the time at which the data record was sent. It is defined in terms of standard “unix” time (seconds since midnight on 1970-01-01).",
+          "location": "Page 3"
+        },
+        {
+          "excerpt": "Field 1 is the usual record timestamp as defined previously for input records.",
+          "location": "Page 7, Conflict Alerts"
+        }
+      ],
+      "gap_or_conflict": "No external audit log or behavior persisting all received input records and generated output records is specified."
+    },
+    {
+      "requirement_id": "TSAFEICD-DATA-115",
+      "classification": "II",
+      "justification": "The document specifies ASCII, line-oriented socket input records but gives no maximum record length.",
+      "evidence": [
+        {
+          "excerpt": "When TSAFE is operated as a server through a socket, the inputs are data records, each consisting of a line of standard ASCII text with data fields delimited by spaces.",
+          "location": "Page 1, Introduction"
+        }
+      ],
+      "gap_or_conflict": "The document does not specify a maximum length of 1024 ASCII characters, or any other maximum length, for an input data record."
+    }
+  ]
+}

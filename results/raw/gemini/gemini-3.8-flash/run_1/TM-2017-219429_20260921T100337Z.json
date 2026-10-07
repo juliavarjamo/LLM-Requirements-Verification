@@ -1,0 +1,132 @@
+{
+  "results": [
+    {
+      "requirement_id": "IPASPLD-SW-067",
+      "classification": "FC",
+      "justification": "The document clearly establishes that the PLD design is split into an FPGA wrapper and a test waveform, where the wrapper implements all platform interfaces and abstracts them from the waveform so that users can replace the waveform logic.",
+      "evidence": [
+        {
+          "excerpt": "The PLD design consists of two parts: the FPGA wrapper and the test waveform. The FPGA wrapper implements each of these platform interfaces:",
+          "location": "Page 6, Section 2.1"
+        },
+        {
+          "excerpt": "A future user of the platform for an STRS radio would use the FPGA wrapper and replace the test waveform with their own radio signal processing functions.",
+          "location": "Page 6, Section 2.1"
+        },
+        {
+          "excerpt": "The signal processing module encompasses the PLD design, which consists of the FPGA wrapper that implements all the interfaces to the FPGA and abstracts them from the waveform, as well as the waveform, which is the PLD implementation of the radio signal processing functions.",
+          "location": "Page 7, Section 2.2"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "IPASPLD-COMM-068",
+      "classification": "FC",
+      "justification": "The document confirms that the GPM controls and configures the waveform and exchanges packetized commands and streaming data with the FPGA over the same Ethernet port.",
+      "evidence": [
+        {
+          "excerpt": "The GPM sends commands over an Ethernet port to the FPGA to control and configure the waveform. The GPM also streams packetized data to the FPGA and receives packetized streaming data from the FPGA over the same Ethernet port.",
+          "location": "Page 7, Section 2.3"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "IPASPLD-COMM-069",
+      "classification": "PC",
+      "justification": "The document establishes that the MicroBlaze processor configures the RF front-end board and transmits RF configuration parameters over UART upon startup or reset. However, there is no information or support for dynamically optimizing RF gain during live operation; the document only indicates a static default configuration of +10 dB.",
+      "evidence": [
+        {
+          "excerpt": "The MicroBlaze™ processor core is used for the Xilinx® Virtex®-6 FPGA that is used in the iPAS radio design to configure the front-end board (AD–FMCOMMS1–EBZ).",
+          "location": "Page 12, Section 3.6"
+        },
+        {
+          "excerpt": "The MicroBlaze™ processor uses a UART peripheral to display the configuration of the RF front-end board (AD–FMCOMMS1–EBZ). When the MicroBlaze™ processor starts after a power-on or reset, the UART will send the following information to a terminal—ADC and DAC sampling rates, variable-gain amplifier (VGA) gain, and Rx and Tx RF frequency.",
+          "location": "Page 12, Section 3.6"
+        },
+        {
+          "excerpt": "The main.c was edited to configure the ADC sampling rate (196.608 MHz), the DAC sampling rate (196.608 MHz), and the Rx RF gain (+10 dB).",
+          "location": "Page 12, Section 3.6"
+        }
+      ],
+      "gap_or_conflict": "The capability of the MicroBlaze processor to dynamically optimize RF gain during live operation is unsupported."
+    },
+    {
+      "requirement_id": "IPASPLD-DATA-070",
+      "classification": "PC",
+      "justification": "The document specifies that packets sent by the FPGA insert Ethernet, IP, and UDP headers, and explicitly describes how the IP datagram header checksum is calculated. However, there is no mention or support for including a configurable cryptographic authentication tag in every payload.",
+      "evidence": [
+        {
+          "excerpt": "When packets are sent from the FPGA to the GPM processor, the packet headers must be inserted when the packets are formed. In each case, the headers are created at design time and stored in ROMs to be read out and inserted in the packets. The UDP checksum field is optional and is set to zero for all packets created by the FPGA. The IP datagram header checksum must be calculated, however. This calculation includes only bytes in the IP datagram (i.e., not the MAC header or the UDP datagram).",
+          "location": "Page 11, Section 3.5"
+        }
+      ],
+      "gap_or_conflict": "The requirement to include a configurable cryptographic authentication tag in every payload is unsupported."
+    },
+    {
+      "requirement_id": "IPASPLD-SW-071",
+      "classification": "PC",
+      "justification": "The document establishes that the PLD design modules were thoroughly simulated using test benches in the Xilinx ISE simulator. However, it contains no evidence of a requirements traceability matrix with pass/fail criteria for every module.",
+      "evidence": [
+        {
+          "excerpt": "Much of the iPAS STRS radio FPGA design was thoroughly simulated using test benches and the Xilinx® ISE simulator (iSIM). Information about test benches is included with each module description in Section 4.0 of this document.",
+          "location": "Page 71, Section 5.0"
+        }
+      ],
+      "gap_or_conflict": "The requirement to include a requirements traceability matrix with pass/fail criteria for every module is unsupported."
+    },
+    {
+      "requirement_id": "IPASPLD-COMM-072",
+      "classification": "II",
+      "justification": "The document describes the packet structures, headers, and transmission over Ethernet, but does not provide information to determine whether packets are encrypted or mutually authenticated.",
+      "evidence": [
+        {
+          "excerpt": "The command packet length was defined to be 49 total bytes. Command responses are 60 bytes in length. Streaming data packets are 557 total bytes. In each case, 42 bytes are Ethernet header bytes that consist of the media access control (MAC) header (14 bytes), Internet Protocol (IP) header (20 bytes), and User Datagram Protocol (UDP) header (8 bytes).",
+          "location": "Page 8, Section 2.4"
+        }
+      ],
+      "gap_or_conflict": "The document contains insufficient information regarding encryption and mutual authentication of Ethernet packets."
+    },
+    {
+      "requirement_id": "IPASPLD-SW-073",
+      "classification": "NC",
+      "justification": "The document explicitly contradicts both essential aspects of the requirement: it states that the test waveform does not fully implement all radio signal processing functionality, and that future users/developers are expected to remove and replace the test waveform with their own custom logic.",
+      "evidence": [
+        {
+          "excerpt": "The test waveform does not fully implement all the signal processing functionality for a radio, but it exercises and demonstrates each interface in the FPGA wrapper. A future user of the platform for an STRS radio would use the FPGA wrapper and replace the test waveform with their own radio signal processing functions.",
+          "location": "Page 6, Section 2.1"
+        },
+        {
+          "excerpt": "The test waveform is a placeholder for a full radio waveform, and it exercises and demonstrates each interface in the FPGA wrapper. A waveform developer can remove the test waveform and replace it with a new waveform to create a custom radio on the platform.",
+          "location": "Page 71, Section 6.0"
+        }
+      ],
+      "gap_or_conflict": "The document explicitly states that the test waveform does not fully implement all signal processing functionality for a radio and is intended to be replaced by user-developed waveform logic."
+    },
+    {
+      "requirement_id": "IPASPLD-SW-074",
+      "classification": "NC",
+      "justification": "The document directly contradicts the requirement by stating that the reference design was explicitly chosen to be used only for configuration of the RF board and not for the data paths.",
+      "evidence": [
+        {
+          "excerpt": "It was decided to use the reference design only for the configuration of the RF board and not for the data paths. The FPGA wrapper will, therefore, be able to interface directly to the DAC and ADC through VHSIC Hardware Development Language (VHDL) in the Xilinx® Integrated Synthesis Environment (ISE) Project Navigator.",
+          "location": "Page 8, Section 2.4"
+        }
+      ],
+      "gap_or_conflict": "The requirement states that the reference design shall be used for both RF board configuration and FPGA data paths, whereas the document explicitly states it is used only for configuration and not for data paths."
+    },
+    {
+      "requirement_id": "IPASPLD-DATA-117",
+      "classification": "II",
+      "justification": "The document specifies total packet lengths for command, response, and streaming packets, but does not provide information regarding a Maximum Transmission Unit (MTU) setting or constraint of 1500 bytes.",
+      "evidence": [
+        {
+          "excerpt": "The command packet length was defined to be 49 total bytes. Command responses are 60 bytes in length. Streaming data packets are 557 total bytes.",
+          "location": "Page 8, Section 2.4"
+        }
+      ],
+      "gap_or_conflict": "The document does not provide information specifying the maximum transmission unit (MTU) for Ethernet packets created by the FPGA."
+    }
+  ]
+}

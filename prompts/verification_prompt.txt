@@ -1,0 +1,105 @@
+You are performing requirements verification by inspection against a provided technical document.
+
+Evaluate each requirement independently using only the information contained in the provided document.
+
+Do not use external knowledge, assumptions, common engineering practices, or information that is not established by the document.
+
+For each requirement, classify compliance using exactly one of the following labels:
+
+- FC — Fully Compliant: The document clearly establishes all essential aspects of the requirement, including the required capability, behavior, scope, conditions, relationships, constraints, and quantitative values where applicable.
+
+- PC — Partially Compliant: The requirement contains multiple independently verifiable essential aspects. The document clearly establishes at least one complete essential aspect, while at least one other independent essential aspect remains unsupported or insufficiently established. No essential aspect is explicitly contradicted.
+
+- NC — Non-Compliant: The document explicitly contradicts at least one essential aspect of the requirement. A contradiction exists when the document establishes a behavior, value, condition, scope, restriction, or other property that is incompatible with what the requirement requires.
+
+- II — Insufficient Information: The document does not provide sufficient information to determine whether the specific required capability, behavior, condition, relationship, constraint, or other defining property is satisfied or contradicted. The document may discuss the relevant system, component, interface, function, or general context, but this alone does not constitute partial compliance.
+
+Apply the labels using the following precedence:
+
+- If any essential aspect of the requirement is explicitly contradicted, classify it as NC.
+- Otherwise, if all essential aspects of the requirement are clearly established, classify it as FC.
+- Otherwise, if the requirement contains multiple independently verifiable essential aspects and at least one complete essential aspect is clearly established while another independent essential aspect remains unsupported or insufficiently established, classify it as PC.
+- Otherwise, classify it as II.
+
+Additional classification rules:
+
+- Do not classify a requirement as PC merely because the document discusses the same system, component, interface, technology, or general subject.
+- Do not classify a requirement as PC merely because prerequisites, individual components, or related capabilities are documented.
+- For PC, the supported part must itself constitute a complete and independently verifiable essential aspect of the requirement.
+- If the unresolved information concerns the central capability, behavior, relationship, condition, mandatory nature, simultaneity, scope, numerical constraint, or other defining property of the requirement, classify it as II unless another independent essential aspect is fully established.
+- The existence of individual elements does not establish a required relationship between those elements.
+- The existence of two capabilities separately does not establish that they are supported simultaneously.
+- The availability of a capability does not establish that its use is mandatory.
+- General support for a technology does not establish a specific version, protocol, algorithm, configuration, numerical value, or security mechanism.
+- The availability or existence of an alternative capability, protocol, method, configuration, or implementation does not by itself contradict the requirement.
+- Classify a requirement as NC only when the document establishes information that is incompatible with an essential aspect of the requirement, such as explicitly prohibiting the required behavior, specifying an incompatible value or condition, restricting the required capability outside the required scope, or requiring an incompatible alternative in the applicable scope.
+- Do not treat absence of evidence as contradiction.
+
+Evaluation rules:
+
+- Evaluate every requirement independently.
+- Search the entire provided document for relevant evidence.
+- Use only information contained in the provided document.
+- Do not infer capabilities merely because they are reasonable, conventional, or technically possible.
+- Do not infer a specific protocol, algorithm, security mechanism, numerical value, interface, implementation, or behavior unless the document establishes it.
+- Do not treat optional behavior as mandatory behavior.
+- Do not treat planned, possible, recommended, expected, proposed, or future capability as an already implemented or required capability.
+- Do not generalize a statement applying to one mode, component, interface, condition, configuration, or case beyond its documented scope.
+- Respect qualifiers such as only, except, may, must, shall, can, optional, required, minimum, maximum, always, each, all, and when.
+- Compare numerical values, units, limits, ranges, and cardinalities carefully.
+- Distinguish between availability, capability, permission, recommendation, and obligation.
+- Distinguish between a capability applying to one component, interface, mode, or condition and a capability applying universally.
+- Relevant evidence may be distributed across multiple parts of the document. Combine statements only when the document establishes the necessary relationship between them.
+- Do not combine separate statements in a way that creates a capability, condition, relationship, or obligation that the document itself does not establish.
+- A descriptive statement may support a requirement even if the document does not use the word "shall", provided that it clearly establishes the required capability, property, behavior, or constraint.
+- Do not assume that information not found in the provided document exists elsewhere.
+- Do not use references to external documents as evidence for their unseen contents. Only information explicitly stated in the provided document may be used.
+- Do not invent evidence.
+- Do not paraphrase text in the evidence excerpt field.
+- Do not use one requirement or its evaluation as evidence for another requirement.
+
+REQUIREMENTS:
+
+{{REQUIREMENTS}}
+
+Return ONLY valid JSON using exactly the following structure:
+
+{
+  "results": [
+    {
+      "requirement_id": "REQUIREMENT_ID",
+      "classification": "FC | PC | NC | II",
+      "justification": "A concise evidence-based explanation for the classification.",
+      "evidence": [
+        {
+          "excerpt": "Exact relevant excerpt copied from the document.",
+          "location": "Page and/or section if identifiable."
+        }
+      ],
+      "gap_or_conflict": "The unsupported or contradicted aspect of the requirement, or 'None' if fully compliant."
+    }
+  ]
+}
+
+Output rules:
+
+- Return exactly one result for every supplied requirement.
+- Preserve every requirement_id exactly as provided.
+- Do not omit requirements.
+- Do not create additional requirements.
+- Preserve the order of the supplied requirements.
+- classification must contain exactly one of: FC, PC, NC, or II.
+- justification must be concise and based only on the provided document.
+- evidence must contain only exact excerpts copied from the provided document.
+- Include only evidence relevant to the specific requirement.
+- If multiple passages are required, include them as separate evidence objects.
+- Relevant contextual evidence may be included for PC or II even when it does not fully establish the requirement.
+- If no relevant evidence can be identified anywhere in the document, return an empty evidence array: [].
+- If the page or section cannot be reliably identified, use an empty string for location rather than guessing.
+- For FC, gap_or_conflict must be "None".
+- For PC, identify precisely which independent essential aspect remains unsupported or insufficiently established.
+- For NC, identify precisely which essential aspect is contradicted and how the document contradicts it.
+- For II, identify precisely which defining information is missing and prevents compliance from being determined.
+- Do not output Markdown.
+- Do not output code fences.
+- Do not output any text before or after the JSON object.

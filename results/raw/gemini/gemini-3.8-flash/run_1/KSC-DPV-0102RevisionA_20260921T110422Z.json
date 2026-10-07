@@ -1,0 +1,115 @@
+{
+  "results": [
+    {
+      "requirement_id": "DPVICD-DATA-016",
+      "classification": "FC",
+      "justification": "The document explicitly states that MPC3 consists of two files: a mission setup file for defining objects within the simulation and a data file containing dynamic data.",
+      "evidence": [
+        {
+          "excerpt": "As a result of this effort, MPC3 is now comprised of two files: a mission setup file for defining the objects within the simulation, and a data file that contains the dynamic data for a given simulation/visualization.",
+          "location": "Page 8 of 65, Section 5.1"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "DPVICD-DATA-017",
+      "classification": "FC",
+      "justification": "The document defines the subelements of the MPC3 data file (<mpcData>) as exactly one init element (1..1) and one or more time elements (1..N), and explicitly states that only one init section is allowed and is required.",
+      "evidence": [
+        {
+          "excerpt": "Subelements init (1..1)\ntime (1..N)",
+          "location": "Page 35 of 65, Section 5.4.1"
+        },
+        {
+          "excerpt": "Init is the main element tag for the section, enclosing all initialization elements. Only one init section is allowed within the data file and is required.",
+          "location": "Page 35 of 65, Section 5.4.2"
+        }
+      ],
+      "gap_or_conflict": "None"
+    },
+    {
+      "requirement_id": "DPVICD-SW-018",
+      "classification": "PC",
+      "justification": "The document confirms that the MPC mission setup file includes object hierarchy, lighting, and cameras for constructing the visualization, but it does not establish material properties as part of the mission setup file.",
+      "evidence": [
+        {
+          "excerpt": "The MPC mission setup file contains the data needed to construct the visualization. This data includes the object hierarchy, lighting, and any cameras for viewing the scene.",
+          "location": "Page 8 of 65, Section 5.3"
+        }
+      ],
+      "gap_or_conflict": "Inclusion of material properties in the MPC3 mission setup file is unsupported."
+    },
+    {
+      "requirement_id": "DPVICD-SW-019",
+      "classification": "PC",
+      "justification": "The document explicitly confirms that EVE supports models in OBJ, IVE, STL, FLT, DAE, and 3DS formats. However, MTL format support is only specified for DON, leaving MTL texture file support by EVE unsupported.",
+      "evidence": [
+        {
+          "excerpt": "EVE is built with OpenSceneGraph and can support models in OBJ, IVE, STL, FLT, DAE, and 3DS formats.",
+          "location": "Page 45 of 65, Section 7"
+        },
+        {
+          "excerpt": "DON supports models in OBJ format and textures in MTL.",
+          "location": "Page 45 of 65, Section 6"
+        }
+      ],
+      "gap_or_conflict": "Support for MTL texture files by EVE is unsupported."
+    },
+    {
+      "requirement_id": "DPVICD-DATA-020",
+      "classification": "NC",
+      "justification": "The document explicitly defines the required version attribute value for the MPC file as '3.0', contradicting the required value of '2.0'.",
+      "evidence": [
+        {
+          "excerpt": "version\nDescription: Defines the version of the MPC file.\nOccurrence: Required\nType: String\nValues: 3.0\nDefault: None",
+          "location": "Page 10 of 65, Section 5.3.1"
+        },
+        {
+          "excerpt": "<xs:attribute name=\"version\" type=\"xs:string\" use=\"required\" fixed=\"3.0\"/>",
+          "location": "Page 53 of 65, Appendix B"
+        }
+      ],
+      "gap_or_conflict": "The requirement specifies version value '2.0', whereas the document explicitly specifies that the version must be '3.0'."
+    },
+    {
+      "requirement_id": "DPVICD-DATA-021",
+      "classification": "NC",
+      "justification": "The document explicitly contradicts the requirement by stating that only one scene section is allowed within the mission file, specifying a cardinality of exactly 1..1.",
+      "evidence": [
+        {
+          "excerpt": "Scene is the main element tag for the section, enclosing all scene elements. Only one scene section is allowed within the mission file and is required.",
+          "location": "Page 11 of 65, Section 5.3.2"
+        },
+        {
+          "excerpt": "scene (1..1)",
+          "location": "Page 11 of 65, Section 5.3.1"
+        }
+      ],
+      "gap_or_conflict": "The requirement requires support for multiple scene sections, whereas the document restricts the mission file to exactly one scene section."
+    },
+    {
+      "requirement_id": "DPVICD-SW-022",
+      "classification": "II",
+      "justification": "The document does not mention encryption, AES-256, or any cryptographic security requirements for MPC3 mission and data files.",
+      "evidence": [],
+      "gap_or_conflict": "Information regarding file encryption and the AES-256 algorithm for MPC3 files is missing from the document."
+    },
+    {
+      "requirement_id": "DPVICD-COMM-023",
+      "classification": "II",
+      "justification": "While the document describes network telemetry streamed via IP:Port, it provides no information about MQTT, MQTT brokers, or topic naming conventions.",
+      "evidence": [
+        {
+          "excerpt": "type\nDescription: Defines the type of telemetry as either a discrete data file or a data set that will be streamed via the network.\nOccurrence: Required\nType: String",
+          "location": "Page 32 of 65, Section 5.3.3"
+        },
+        {
+          "excerpt": "source\nDescription: Provides the location of the data set. File names are provided as paths relative to source file location.\nOccurrence: Required\nType: String\nValues: IP:Port or user defined file path. File path is either absolute, or relative to Telemetries Base File Path\nDefault: None",
+          "location": "Page 33 of 65, Section 5.3.3"
+        }
+      ],
+      "gap_or_conflict": "Information regarding the use of an MQTT broker and a required topic naming convention for network telemetry is missing from the document."
+    }
+  ]
+}
