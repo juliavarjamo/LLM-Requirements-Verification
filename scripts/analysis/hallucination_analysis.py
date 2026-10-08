@@ -1,0 +1,1 @@
+# hallucination count, hallucination rate among errors and among all responses

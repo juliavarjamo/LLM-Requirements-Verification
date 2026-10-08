@@ -1,0 +1,10 @@
+Model,Difficulty,N,Correct,Errors,Accuracy
+GPT-5.6 Sol,Hard,24,23,1,0.9583333333333334
+GPT-5.6 Sol,Easy,17,17,0,1.0
+Claude Opus 5,Hard,24,22,2,0.9166666666666666
+GPT-5.6 Sol,Medium,49,45,4,0.9183673469387755
+Claude Opus 5,Medium,49,41,8,0.8367346938775511
+Gemini 3.8 Flash,Medium,49,42,7,0.8571428571428571
+Claude Opus 5,Easy,17,17,0,1.0
+Gemini 3.8 Flash,Hard,24,22,2,0.9166666666666666
+Gemini 3.8 Flash,Easy,17,17,0,1.0

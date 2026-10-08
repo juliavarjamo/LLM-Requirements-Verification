@@ -1,0 +1,1 @@
+# error categroy per malli, virheiden jakaumat ja recurring patterns
