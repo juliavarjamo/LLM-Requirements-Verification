@@ -1,0 +1,5 @@
+Outcome,Requirements,Share
+All three models correct,74,0.8222222222222222
+Two models correct,9,0.1
+One model correct,6,0.06666666666666667
+All three models wrong,1,0.011111111111111112

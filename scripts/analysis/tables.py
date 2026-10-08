@@ -5,6 +5,8 @@ from load_results import PROJECT_ROOT
 
 METRICS_DIR = PROJECT_ROOT / "results" / "analysis" / "metrics"
 BREAKDOWNS_DIR = PROJECT_ROOT / "results" / "analysis" / "breakdowns"
+MODEL_COMPARISON_DIR = PROJECT_ROOT / "results" / "analysis" / "model_comparison"
+ERROR_ANALYSIS_DIR = PROJECT_ROOT / "results" / "analysis" / "error_analysis"
 OUTPUT_DIR = PROJECT_ROOT / "results" / "analysis" / "table_images"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -50,10 +52,7 @@ def format_table(df):
     df = df.copy()
 
     for column in df.columns:
-        if column == "Coverage":
-            df[column] = df[column].map(lambda x: f"{x:.1%}")
-
-        elif column == "Accuracy": 
+        if column in ["Coverage", "Accuracy", "Share"]:
             df[column] = df[column].map(lambda x: f"{x:.1%}")
 
         elif column in [
@@ -66,6 +65,7 @@ def format_table(df):
             "Precision",
             "Recall",
             "F1",
+            "McNemar p-value",
         ]:
             df[column] = df[column].map(lambda x: f"{x:.3f}")
 
@@ -167,6 +167,31 @@ def main():
             BREAKDOWNS_DIR,
             "performance_by_difficulty.csv",
             "08_performance_by_difficulty.png",
+        ),
+        (
+            MODEL_COMPARISON_DIR,
+            "agreement_summary.csv",
+            "09_model_agreement.png",
+        ),
+        (
+            MODEL_COMPARISON_DIR,
+            "pairwise_model_comparison.csv",
+            "10_pairwise_model_comparison.png",
+        ),
+        (
+            ERROR_ANALYSIS_DIR,
+            "error_summary.csv",
+            "11_error_summary.png",
+        ),
+        (
+            ERROR_ANALYSIS_DIR,
+            "error_category_distribution.csv",
+            "12_error_category_distribution.png",
+        ),
+        (
+            ERROR_ANALYSIS_DIR,
+            "error_category_summary.csv",
+            "13_error_category_summary.png",
         ),
     ]
 

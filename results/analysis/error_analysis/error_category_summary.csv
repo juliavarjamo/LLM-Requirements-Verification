@@ -1,0 +1,8 @@
+Error Category,Count,Models,Requirements
+Contradiction Overreach,7,3,4
+Missed Contradiction,6,3,4
+PC-II Boundary Error,4,2,4
+Role / Exclusivity Inference,2,2,1
+Scope Generalization,2,2,1
+Semantic Misinterpretation,2,2,1
+Relationship Inference,1,1,1

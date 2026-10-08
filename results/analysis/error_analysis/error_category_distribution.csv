@@ -1,0 +1,16 @@
+Model,Error Category,Count,Total Errors,Share
+Claude Opus 5,PC-II Boundary Error,2,10,0.2
+GPT-5.6 Sol,Contradiction Overreach,2,5,0.4
+Claude Opus 5,Contradiction Overreach,2,10,0.2
+Gemini 3.8 Flash,Contradiction Overreach,3,9,0.3333333333333333
+GPT-5.6 Sol,PC-II Boundary Error,2,5,0.4
+GPT-5.6 Sol,Missed Contradiction,1,5,0.2
+Claude Opus 5,Missed Contradiction,3,10,0.3
+Gemini 3.8 Flash,Relationship Inference,1,9,0.1111111111111111
+Gemini 3.8 Flash,Semantic Misinterpretation,1,9,0.1111111111111111
+Claude Opus 5,Semantic Misinterpretation,1,10,0.1
+Gemini 3.8 Flash,Missed Contradiction,2,9,0.2222222222222222
+Claude Opus 5,Scope Generalization,1,10,0.1
+Gemini 3.8 Flash,Scope Generalization,1,9,0.1111111111111111
+Claude Opus 5,Role / Exclusivity Inference,1,10,0.1
+Gemini 3.8 Flash,Role / Exclusivity Inference,1,9,0.1111111111111111
