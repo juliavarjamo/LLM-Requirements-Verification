@@ -1,0 +1,5 @@
+Model,Error Category,Count
+Claude Opus 5,Scope Generalization,1
+Gemini 3.8 Flash,Scope Generalization,1
+Claude Opus 5,Role / Exclusivity Inference,1
+Gemini 3.8 Flash,Role / Exclusivity Inference,1

@@ -1,0 +1,4 @@
+Model,Responses,Errors,Hallucinations,Hallucination Rate,Hallucinations Among Errors,Hallucination Share of Errors
+GPT-5.6 Sol,90,5,0,0.0,0,0.0
+Claude Opus 5,90,10,2,0.022222222222222223,2,0.2
+Gemini 3.8 Flash,90,9,2,0.022222222222222223,2,0.2222222222222222

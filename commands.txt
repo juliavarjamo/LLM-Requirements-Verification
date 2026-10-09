@@ -22,3 +22,13 @@ From project root run:
 
 6. Run all models that have "enabled": true in config/models.json
         python3 -m scripts.run_experiment --all --run 1
+
+7. Running analysis scripts:
+    python3 scripts/analysis/sanity_check.py
+    python3 scripts/analysis/metrics.py
+    python3 scripts/analysis/confusion_matrices.py
+    python3 scripts/analysis/breakdowns.py
+    python3 scripts/analysis/model_comparison.py
+    python3 scripts/analysis/error_analysis.py
+    python3 scripts/analysis/hallucination_analysis.py
+    python3 scripts/analysis/tables.py

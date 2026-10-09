@@ -7,6 +7,7 @@ METRICS_DIR = PROJECT_ROOT / "results" / "analysis" / "metrics"
 BREAKDOWNS_DIR = PROJECT_ROOT / "results" / "analysis" / "breakdowns"
 MODEL_COMPARISON_DIR = PROJECT_ROOT / "results" / "analysis" / "model_comparison"
 ERROR_ANALYSIS_DIR = PROJECT_ROOT / "results" / "analysis" / "error_analysis"
+HALLUCINATION_DIR = PROJECT_ROOT / "results" / "analysis" / "hallucination_analysis"
 OUTPUT_DIR = PROJECT_ROOT / "results" / "analysis" / "table_images"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -52,7 +53,7 @@ def format_table(df):
     df = df.copy()
 
     for column in df.columns:
-        if column in ["Coverage", "Accuracy", "Share"]:
+        if column in ["Coverage", "Accuracy", "Share", "Hallucination Rate", "Hallucination Share of Errors"]:
             df[column] = df[column].map(lambda x: f"{x:.1%}")
 
         elif column in [
@@ -192,6 +193,16 @@ def main():
             ERROR_ANALYSIS_DIR,
             "error_category_summary.csv",
             "13_error_category_summary.png",
+        ),
+        (
+            HALLUCINATION_DIR,
+            "hallucination_summary.csv",
+            "14_hallucination_summary.png",
+        ),
+        (
+            HALLUCINATION_DIR,
+            "hallucination_error_categories.csv",
+            "15_hallucination_error_categories.png",
         ),
     ]
 
