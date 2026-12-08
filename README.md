@@ -2,7 +2,7 @@
 ## Requirement Verification by Inspection Dataset and Results
 
 ## Purpose
-This dataset was created to evaluate Large Language Models (LLMs) in requirements verification by inspection. The evaluation focuses on identifying and analysing hallucinations and other error patterns in LLM-generated compliance assessments. 
+This dataset was created to evaluate Large Language Models (LLMs) in requirements verification by inspection. The evaluation focuses on identifying and analysing error patterns and hallucinations in LLM-generated compliance assessments. 
 
 ## Disclaimer
 The requirements in this dataset are research-created requirements formulated based on interpretations of publicly available NASA technical documentation. Hence, they are not official requirements and have not been issued, approved, endorsed, or validated. 
@@ -12,7 +12,7 @@ The ground truth labels, rationales, reasoning categories, and difficulty assess
 ## The Dataset
 The dataset is based on publicly available NASA technical documentation retrieved from the [NASA Technical Reports Server (NTRS)](https://ntrs.nasa.gov).
 
-The dataset contains 160 requirement-evidence pairs based on 16 NASA technical source documents. These documents provide the evidence used to formulate the research requirements and assess their compliance. Each dataset entry contains:
+The dataset contains 120 requirement-evidence pairs based on 16 NASA technical source documents. These documents provide the evidence used to formulate the research requirements and assess their compliance. Each dataset entry contains:
 - A research created requirement
 - An evidence excerpt from the source documentation
 - A ground truth compliance label
@@ -30,8 +30,6 @@ The dataset uses the following reasoning categories:
 - Explicit Reasoning
 - Implicit Reasoning 
 - Numerical Reasoning
-- Missing Information
-- Contradictory Evidence
 - Multi-Step Reasoning 
 
 ## Evaluation
