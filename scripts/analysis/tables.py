@@ -18,6 +18,16 @@ MODEL_NAMES = {
     "gemini / gemini-3.8-flash": "Gemini 3.8 Flash",
 }
 
+ERROR_CATEGORY_ORDER = [
+    "Contradiction Overreach",
+    "Missed Contradiction",
+    "PC-II Boundary Error",
+    "Semantic Misinterpretation",
+    "Scope Generalization",
+    "Relationship Inference",
+    "Role / Exclusivity Inference",
+]
+
 def load_table(directory, file_name):
     df = pd.read_csv(directory / file_name)
 
@@ -36,16 +46,30 @@ def load_table(directory, file_name):
         class_order = ["FC", "PC", "NC", "II"]
         df["Class"] = pd.Categorical(df["Class"], categories=class_order, ordered=True)
 
+    if "Difficulty" in df.columns:
+        difficulty_order = ["Easy", "Medium", "Hard"]
+        df["Difficulty"] = pd.Categorical(df["Difficulty"], categories=difficulty_order, ordered=True)
+
+    if "Error Category" in df.columns:
+        df["Error Category"] = pd.Categorical(df["Error Category"], categories=ERROR_CATEGORY_ORDER, ordered=True)
+    
     sort_columns = []
 
-    if "Model" in df.columns:
-        sort_columns.append("Model")
-
-    if "Class" in df.columns:
-        sort_columns.append("Class")
+    for column in [
+        "Model",
+        "Class",
+        "Reasoning Type",
+        "Difficulty",
+        "Error Category",
+    ]:
+        if column in df.columns:
+            sort_columns.append(column)
 
     if sort_columns:
-        df = df.sort_values(sort_columns).reset_index(drop=True)
+        df = df.sort_values(
+            by=sort_columns,
+            kind="stable"
+        ).reset_index(drop=True)
 
     return df
 
@@ -77,10 +101,10 @@ def save_table_image(df, filename):
     rows = len(df)
     columns = len(df.columns)
 
-    plt.rcParams["font.family"] = "serif"
+    plt.rcParams["font.family"] = "Arial"
 
-    figure_width = max(8, columns * 1.45)
-    figure_height = max(2.0, rows * 0.42 + 0.8)
+    figure_width = max(7, columns * 1.25)
+    figure_height = max(1.4, rows * 0.34+ 0.6)
 
     fig, ax = plt.subplots(figsize=(figure_width, figure_height))
 
@@ -88,9 +112,9 @@ def save_table_image(df, filename):
     ax.set_facecolor("white")
     ax.axis("off")
 
-    table = ax.table(cellText=df.values, colLabels=df.columns, cellLoc="center", colLoc="center", loc="center")
+    table = ax.table(cellText=df.values, colLabels=df.columns, cellLoc="center", colLoc="center", bbox=[0, 0, 1, 1])
     table.auto_set_font_size(False)
-    table.set_fontsize(9)
+    table.set_fontsize(10)
     table.scale(1, 1.35)
     table.auto_set_column_width(col=range(columns))
 
@@ -113,7 +137,7 @@ def save_table_image(df, filename):
         cell.visible_edges = "B"
         cell.set_linewidth(1.0)
 
-    text_columns = ["Model", "Reasoning Type", "Evidence Condition", "Difficulty"]
+    text_columns = ["Model", "Reasoning Type", "Difficulty"]
 
     for column_name in text_columns:
         if column_name in df.columns:

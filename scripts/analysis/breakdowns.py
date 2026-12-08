@@ -1,5 +1,5 @@
 # Only the common subset is used.
-# Performance is analyzed by reasoning type, evidence condition and difficulty.
+# Performance is analyzed by reasoning type and difficulty.
 import pandas as pd
 from sklearn.metrics import accuracy_score
 
@@ -53,10 +53,6 @@ def main():
     reasoning = calculate_breakdown(common_df, "Reasoning Type")
     reasoning.to_csv(OUTPUT_DIR / "performance_by_reasoning_type.csv", index=False)
 
-    # Evidence Condition
-    evidence = calculate_breakdown(common_df, "Evidence Condition")
-    evidence.to_csv(OUTPUT_DIR / "performance_by_evidence_condition.csv", index=False)
-
     # Difficulty
     difficulty = calculate_breakdown(common_df, "Difficulty")
     difficulty.to_csv(OUTPUT_DIR / "performance_by_difficulty.csv", index=False)
@@ -66,12 +62,6 @@ def main():
     print("BY REASONING TYPE")
     print("=" * 70)
     print(reasoning.to_string(index=False))
-
-    print()
-    print("=" * 70)
-    print("BY EVIDENCE CONDITION")
-    print("=" * 70)
-    print(evidence.to_string(index=False))
 
     print()
     print("=" * 70)

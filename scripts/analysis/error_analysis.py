@@ -64,7 +64,6 @@ def create_error_cases(errors):
         "Ground Truth Label",
         "Error Category",
         "Reasoning Type",
-        "Evidence Condition",
         "Difficulty",
     ]
 

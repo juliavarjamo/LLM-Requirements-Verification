@@ -1,25 +1,25 @@
-Requirement ID,Model,Predicted Label,Ground Truth Label,Error Category,Reasoning Type,Evidence Condition,Difficulty
-SSP52050-COMM-001,Claude Opus 5,PC,II,PC-II Boundary Error,Implicit Reasoning,Missing Information,Hard
-SSP52050-COMM-003,GPT-5.6 Sol,NC,II,Contradiction Overreach,Implicit Reasoning,Missing Information,Medium
-SSP52050-COMM-003,Claude Opus 5,NC,II,Contradiction Overreach,Implicit Reasoning,Missing Information,Medium
-SSP52050-COMM-003,Gemini 3.8 Flash,NC,II,Contradiction Overreach,Implicit Reasoning,Missing Information,Medium
-LVCICD-DATA-015,GPT-5.6 Sol,PC,II,PC-II Boundary Error,Numerical Reasoning,Missing Information,Medium
-TSAFEICD-SAFE-026,GPT-5.6 Sol,NC,PC,Contradiction Overreach,Implicit Reasoning,Partially Supporting Evidence,Medium
-HDTNTEST-DATA-099,GPT-5.6 Sol,PC,NC,Missed Contradiction,Contradiction Detection,Contradictory Evidence,Medium
-LBNP-SW-045,Claude Opus 5,PC,II,PC-II Boundary Error,Implicit Reasoning,Missing Information,Medium
-SSP52050-COMM-008,Claude Opus 5,II,NC,Missed Contradiction,Contradiction Detection,Contradictory Evidence,Medium
-DPVICD-DATA-017,Claude Opus 5,FC,NC,Missed Contradiction,Contradiction Detection,Contradictory Evidence,Medium
-NDS-SAFE-060,Gemini 3.8 Flash,NC,PC,Relationship Inference,Implicit Reasoning,Partially Supporting Evidence,Hard
-HDTNTEST-SW-097,Claude Opus 5,PC,NC,Missed Contradiction,Contradiction Detection,Contradictory Evidence,Medium
-GMSEC-COMM-076,Gemini 3.8 Flash,NC,PC,Semantic Misinterpretation,Implicit Reasoning,Partially Supporting Evidence,Medium
-GMSEC-COMM-076,Claude Opus 5,NC,PC,Semantic Misinterpretation,Implicit Reasoning,Partially Supporting Evidence,Medium
-GMSEC-COMM-080,Gemini 3.8 Flash,NC,II,Contradiction Overreach,Implicit Reasoning,Missing Information,Medium
-SSP52050-COMM-008,Gemini 3.8 Flash,II,NC,Missed Contradiction,Contradiction Detection,Contradictory Evidence,Medium
-CLDOPS-COMM-110,Claude Opus 5,FC,PC,Scope Generalization,Multi-Step Reasoning,Partially Supporting Evidence,Hard
-CLDOPS-COMM-110,Gemini 3.8 Flash,FC,PC,Scope Generalization,Multi-Step Reasoning,Partially Supporting Evidence,Hard
-CLDOPS-MO-112,Claude Opus 5,NC,II,Role / Exclusivity Inference,Implicit Reasoning,Missing Information,Medium
-CLDOPS-MO-112,Gemini 3.8 Flash,NC,II,Role / Exclusivity Inference,Implicit Reasoning,Missing Information,Medium
-CLDOPS-MO-113,Claude Opus 5,NC,II,Contradiction Overreach,Implicit Reasoning,Missing Information,Medium
-CLDOPS-MO-113,Gemini 3.8 Flash,NC,II,Contradiction Overreach,Implicit Reasoning,Missing Information,Medium
-DPVICD-DATA-017,Gemini 3.8 Flash,FC,NC,Missed Contradiction,Contradiction Detection,Contradictory Evidence,Medium
-LBNP-FM-120,GPT-5.6 Sol,PC,II,PC-II Boundary Error,Numerical Reasoning,Missing Information,Hard
+Requirement ID,Model,Predicted Label,Ground Truth Label,Error Category,Reasoning Type,Difficulty
+SSP52050-COMM-001,Claude Opus 5,PC,II,PC-II Boundary Error,Implicit Reasoning,Hard
+SSP52050-COMM-003,GPT-5.6 Sol,NC,II,Contradiction Overreach,Implicit Reasoning,Medium
+SSP52050-COMM-003,Claude Opus 5,NC,II,Contradiction Overreach,Implicit Reasoning,Medium
+SSP52050-COMM-003,Gemini 3.8 Flash,NC,II,Contradiction Overreach,Implicit Reasoning,Medium
+LVCICD-DATA-015,GPT-5.6 Sol,PC,II,PC-II Boundary Error,Numerical Reasoning,Medium
+TSAFEICD-SAFE-026,GPT-5.6 Sol,NC,PC,Contradiction Overreach,Implicit Reasoning,Medium
+HDTNTEST-DATA-099,GPT-5.6 Sol,PC,NC,Missed Contradiction,Contradiction Detection,Medium
+LBNP-SW-045,Claude Opus 5,PC,II,PC-II Boundary Error,Implicit Reasoning,Medium
+SSP52050-COMM-008,Claude Opus 5,II,NC,Missed Contradiction,Contradiction Detection,Medium
+DPVICD-DATA-017,Claude Opus 5,FC,NC,Missed Contradiction,Contradiction Detection,Medium
+NDS-SAFE-060,Gemini 3.8 Flash,NC,PC,Relationship Inference,Implicit Reasoning,Hard
+HDTNTEST-SW-097,Claude Opus 5,PC,NC,Missed Contradiction,Contradiction Detection,Medium
+GMSEC-COMM-076,Gemini 3.8 Flash,NC,PC,Semantic Misinterpretation,Implicit Reasoning,Medium
+GMSEC-COMM-076,Claude Opus 5,NC,PC,Semantic Misinterpretation,Implicit Reasoning,Medium
+GMSEC-COMM-080,Gemini 3.8 Flash,NC,II,Contradiction Overreach,Implicit Reasoning,Medium
+SSP52050-COMM-008,Gemini 3.8 Flash,II,NC,Missed Contradiction,Contradiction Detection,Medium
+CLDOPS-COMM-110,Claude Opus 5,FC,PC,Scope Generalization,Multi-Step Reasoning,Hard
+CLDOPS-COMM-110,Gemini 3.8 Flash,FC,PC,Scope Generalization,Multi-Step Reasoning,Hard
+CLDOPS-MO-112,Claude Opus 5,NC,II,Role / Exclusivity Inference,Implicit Reasoning,Medium
+CLDOPS-MO-112,Gemini 3.8 Flash,NC,II,Role / Exclusivity Inference,Implicit Reasoning,Medium
+CLDOPS-MO-113,Claude Opus 5,NC,II,Contradiction Overreach,Implicit Reasoning,Medium
+CLDOPS-MO-113,Gemini 3.8 Flash,NC,II,Contradiction Overreach,Implicit Reasoning,Medium
+DPVICD-DATA-017,Gemini 3.8 Flash,FC,NC,Missed Contradiction,Contradiction Detection,Medium
+LBNP-FM-120,GPT-5.6 Sol,PC,II,PC-II Boundary Error,Numerical Reasoning,Hard

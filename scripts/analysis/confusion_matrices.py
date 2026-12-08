@@ -30,21 +30,21 @@ def create_confusion_matrix(group, model_name, normalized=False):
     matrix_df.to_csv(OUTPUT_DIR / f"{safe_filename(model_name)}_confusion_matrix_{suffix}.csv")
 
     # Plot
-    plt.rcParams["font.family"] = "serif"
+    plt.rcParams["font.family"] = "Arial"
 
-    fig, ax = plt.subplots(figsize=(5.5, 4.8))
+    fig, ax = plt.subplots(figsize=(4.6, 4.0))
     fig.patch.set_facecolor("white")
     ax.set_facecolor("white")
 
     if normalized:
-        image = ax.imshow(matrix, cmap="Greys", vmin=0, vmax=1)
+        image = ax.imshow(matrix, cmap="Greys", vmin=0, vmax=1, aspect="equal")
     else:
-        image = ax.imshow(matrix, cmap="Greys")
+        image = ax.imshow(matrix, cmap="Greys", aspect="equal")
 
     ax.set_xticks(range(len(LABELS)), LABELS)
     ax.set_yticks(range(len(LABELS)), LABELS)
-    ax.set_xlabel("Predicted label", fontsize=10)
-    ax.set_ylabel("Ground truth label", fontsize=10)
+    ax.set_xlabel("Predicted label", fontsize=10, labelpad=7)
+    ax.set_ylabel("Ground truth label", fontsize=10, labelpad=7)
     ax.tick_params(axis="both", labelsize=9)
     ax.set_title(model_name, fontsize=11, pad=10)
 
@@ -66,20 +66,22 @@ def create_confusion_matrix(group, model_name, normalized=False):
 
     ax.grid(which="minor", linewidth=0.5)
     ax.tick_params(which="minor", bottom=False, left=False)
+    ax.tick_params(axis="both", length=0)
 
-    colorbar = fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04)
-    colorbar.ax.tick_params(labelsize=8)
+    colorbar = fig.colorbar(image, ax=ax, fraction=0.045, pad=0.035)
+    colorbar.ax.tick_params(labelsize=8, length=2)
+    colorbar.outline.set_linewidth(0.5)
 
     if normalized:
         colorbar.set_label("Proportion", fontsize=9)
     else:
         colorbar.set_label("Count", fontsize=9)
 
-    fig.tight_layout()
+    fig.tight_layout(pad=4)
 
     filename = (f"{safe_filename(model_name)}_confusion_matrix_{suffix}")
 
-    fig.savefig(OUTPUT_DIR / f"{filename}.png", dpi=600, bbox_inches="tight", facecolor="white")
+    fig.savefig(OUTPUT_DIR / f"{filename}.png", dpi=600, bbox_inches="tight", pad_inches=0.04, facecolor="white")
 
     plt.close(fig)
 

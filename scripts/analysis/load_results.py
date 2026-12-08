@@ -35,7 +35,6 @@ def load_results():
         "Predicted Label",
         "Ground Truth Label",
         "Reasoning Type",
-        "Evidence Condition", 
         "Difficulty", 
         "Error Category",
         "Hallucination Present",

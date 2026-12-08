@@ -66,7 +66,6 @@ def create_hallucination_cases(df):
         "Ground Truth Label",
         "Error Category",
         "Reasoning Type",
-        "Evidence Condition",
         "Difficulty",
         "Reviewer Notes",
     ]
